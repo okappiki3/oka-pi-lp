@@ -2,7 +2,7 @@
 """oka-pi.com OGP画像ジェネレーター (1200x630)
 使い方:
   python3 gen_ogp.py                          # 写真なし（プレースホルダー）
-  python3 gen_ogp.py --photo images/OKA2024.png --out images/ogp.png
+  python3 gen_ogp.py --photo images/OKA2024.png --out images/ogp-20261205.png
 """
 import argparse, math, random
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -90,8 +90,10 @@ def main():
 
     # 中央見出し（2行・Black）
     f_h = jp_font(SANS_BLACK, 56)
-    line1 = "経営の相談から、"
-    line2 = "一緒にやってみるところまで。"
+    # CATCH: トップの h1 と同文（暫定確定 2026-12-05）。差し替え時は h1・meta・JSON-LD・llms-full.txt・フッターと同時に直す
+    line1 = "事業の価値をつくり、伝え、"
+    # CATCH
+    line2 = "利益につなげる。"
     y0 = 215
     draw.text((70, y0), line1, font=f_h, fill=DARK)
     draw.text((70, y0 + 90), line2, font=f_h, fill=DARK)
@@ -129,7 +131,7 @@ def main():
     f_bar = jp_font(SANS_BOLD, 27)
     f_bar_s = jp_font(SANS_MED, 25)
     draw.text((70, H - bar_h + 26),
-              "強みの言語化 ・ 価格転嫁 ・ 販路開拓 ・ 生成AI活用",
+              "新商品企画 ・ 販路開拓 ・ 利益改善 ・ 生成AI活用",
               font=f_bar, fill="white")
     url = "oka-pi.com"
     uw = draw.textlength(url, font=f_bar_s)
