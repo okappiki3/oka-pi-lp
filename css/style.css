@@ -1443,3 +1443,41 @@ img {
         font-size: var(--text-base);
     }
 }
+
+/* Header nav: keep all items on one line on PC (2026-12) */
+@media (min-width: 769px) {
+    .nav {
+        gap: var(--space-4);
+    }
+
+    .nav-list {
+        gap: var(--space-4);
+    }
+
+    .nav-link {
+        font-size: 0.9rem;
+        white-space: nowrap;
+    }
+
+    .nav-cta {
+        white-space: nowrap;
+        padding: var(--space-2) var(--space-4);
+        font-size: 0.9rem;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1199px) {
+    .logo-img {
+        height: 60px;
+    }
+
+    .nav,
+    .nav-list {
+        gap: var(--space-3);
+    }
+
+    .nav-link,
+    .nav-cta {
+        font-size: 0.78rem;
+    }
+}
