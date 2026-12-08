@@ -1272,6 +1272,16 @@ img {
     color: var(--color-secondary);
 }
 
+.top-case-text a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.top-case-text a:hover {
+    color: var(--color-primary);
+}
+
 .top-note-list a {
     display: block;
     font-weight: 600;
