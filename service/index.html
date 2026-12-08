@@ -398,7 +398,7 @@ section { padding: 72px 0; }
    ============================ */
 .pricing-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
   gap: 20px;
   margin-bottom: 20px;
 }
@@ -686,7 +686,7 @@ section { padding: 72px 0; }
     ]
   },
   "knowsAbout": ["製造業DX", "生成AI活用", "価格転嫁支援", "販路開拓", "OTセキュリティ", "経営診断"],
-  "priceRange": "55,000円〜",
+  "priceRange": "33,000円〜",
   "slogan": "経営の相談から、一緒にやってみるところまで。"
 }
 </script>
@@ -706,6 +706,18 @@ section { padding: 72px 0; }
     { "@type": "Country", "name": "日本" }
   ],
   "offers": [
+    {
+      "@type": "Offer",
+      "name": "生成AIハンズオン支援（2時間）",
+      "description": "事業者の実際の仕事を1つ持ち込み、本人が手を動かしながら生成AIで形にする。日報の自動送信、提案資料の作成など",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": "33000",
+        "priceCurrency": "JPY",
+        "valueAddedTaxIncluded": true
+      },
+      "url": "https://oka-pi.com/service/#ai-handson"
+    },
     {
       "@type": "Offer",
       "name": "選ばれる理由 2時間ミニ診断",
@@ -995,6 +1007,12 @@ section { padding: 72px 0; }
     <h2 class="sec-title">ご予算・段階に合わせて選べます</h2>
     <p class="sec-lead">まずはミニ診断からお試しいただくことも可能です。</p>
     <div class="pricing-grid fade-up">
+      <div class="price-card" id="ai-handson">
+        <div class="price-label">生成AIを仕事に</div>
+        <div class="price-name">生成AI<br>ハンズオン支援（2時間）</div>
+        <div class="price-amount">33,000<small>円〜（税込）</small></div>
+        <div class="price-detail">実際の仕事を1つ、生成AIで形にする<br>手を動かすのはご本人、私は横で伴走<br>例：日報の自動送信／提案資料づくり</div>
+      </div>
       <div class="price-card">
         <div class="price-label">まずはここから</div>
         <div class="price-name">選ばれる理由<br>2時間ミニ診断</div>
@@ -1054,7 +1072,6 @@ section { padding: 72px 0; }
           <div class="seminar-item"><span class="seminar-org">大津商工会議所</span> LINE & 生成AI活用実践セミナー（2025/9）</div>
           <div class="seminar-item"><span class="seminar-org">商工会議所（滋賀県湖東地区）</span> 職員向け 生成AI、もっとうまく使おう（2026/3）</div>
           <div class="seminar-item"><span class="seminar-org">長浜商工会議所</span> メディアに伝わるプレスリリースの作り方（2025/12）</div>
-          <div class="seminar-item"><span class="seminar-org">ものづくり新聞 主催</span> 製造DX研修講師（2026/8 登壇予定）</div>
         </div>
       </div>
     </div>
