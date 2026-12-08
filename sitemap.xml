@@ -22,7 +22,12 @@
   </url>
   <url>
     <loc>https://oka-pi.com/insights/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://oka-pi.com/insights/ec-nippo-jisaku-2026/</loc>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.7</priority>
   </url>
   <url>
@@ -37,7 +42,7 @@
   </url>
   <url>
     <loc>https://oka-pi.com/insights/shindanshi-no-hi-2026/</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-08</lastmod>
     <priority>0.7</priority>
   </url>
   <url>

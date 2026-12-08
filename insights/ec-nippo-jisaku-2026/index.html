@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2時間の支援のあと、社長はシフト管理の仕組みを自分で作った ── 生成AIでECの日報を自動化した事例｜オカピー・パートナーズ</title>
+<meta name="description" content="ECサイトを運営する事業者と、生成AIで日報を毎朝届ける仕組みを2時間で作りました。2週間後、社長は同じ方法でシフト希望の入力システムを自作。なぜ自分で作れたのかをまとめた支援事例です。">
+<meta name="keywords" content="生成AI,業務自動化,EC,日報,Google Apps Script,BigQuery,中小企業診断士,支援事例,滋賀">
+<meta property="og:title" content="2時間の支援のあと、社長はシフト管理の仕組みを自分で作った ── 生成AIでECの日報を自動化した事例｜オカピー・パートナーズ">
+<meta property="og:description" content="ECサイトを運営する事業者と、生成AIで日報を毎朝届ける仕組みを2時間で作りました。2週間後、社長は同じ方法でシフト希望の入力システムを自作。なぜ自分で作れたのかをまとめた支援事例です。">
+<meta property="og:image" content="https://oka-pi.com/assets/img/insights/ec-nippo-jisaku-2026/ogp.png">
+<meta property="og:url" content="https://oka-pi.com/insights/ec-nippo-jisaku-2026/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ja_JP">
+<meta property="article:published_time" content="2026-12-08">
+<meta property="article:author" content="岡 実">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="2時間の支援のあと、社長はシフト管理の仕組みを自分で作った ── 生成AIでECの日報を自動化した事例｜オカピー・パートナーズ">
+<meta name="twitter:description" content="ECサイトを運営する事業者と、生成AIで日報を毎朝届ける仕組みを2時間で作りました。2週間後、社長は同じ方法でシフト希望の入力システムを自作。なぜ自分で作れたのかをまとめた支援事例です。">
+<meta name="twitter:image" content="https://oka-pi.com/assets/img/insights/ec-nippo-jisaku-2026/ogp.png">
+<link rel="canonical" href="https://oka-pi.com/insights/ec-nippo-jisaku-2026/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@700;900&display=swap" rel="stylesheet">
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-04PKV1W0CR"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-04PKV1W0CR');
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "@id": "https://oka-pi.com/insights/ec-nippo-jisaku-2026/#article",
+      "headline": "2時間の支援のあと、社長はシフト管理の仕組みを自分で作った ── 生成AIでECの日報を自動化した事例",
+      "description": "ECサイトを運営する事業者と、生成AIで日報を毎朝届ける仕組みを2時間で作りました。2週間後、社長は同じ方法でシフト希望の入力システムを自作。なぜ自分で作れたのかをまとめた支援事例です。",
+      "url": "https://oka-pi.com/insights/ec-nippo-jisaku-2026/",
+      "datePublished": "2026-12-08",
+      "dateModified": "2026-12-08",
+      "inLanguage": "ja",
+      "image": "https://oka-pi.com/assets/img/insights/ec-nippo-jisaku-2026/ogp.png",
+      "author": {
+        "@type": "Person",
+        "@id": "https://oka-pi.com/#person",
+        "name": "岡 実",
+        "url": "https://oka-pi.com/",
+        "jobTitle": "中小企業診断士",
+        "worksFor": {
+          "@type": "Organization",
+          "name": "オカピー・パートナーズ",
+          "url": "https://oka-pi.com/"
+        }
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "オカピー・パートナーズ",
+        "url": "https://oka-pi.com/"
+      },
+      "keywords": "生成AI,業務自動化,EC,Google Apps Script,支援事例"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://oka-pi.com/" },
+        { "@type": "ListItem", "position": 2, "name": "実務ノート", "item": "https://oka-pi.com/insights/" },
+        { "@type": "ListItem", "position": 3, "name": "2時間の支援のあと、社長はシフト管理の仕組みを自分で作った ── 生成AIでECの日報を自動化した事例" }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+:root {
+  --navy:       #0a3d5c;
+  --navy-deep:  #062a40;
+  --blue:       #0a5884;
+  --blue-light: #e8f1f8;
+  --blue-pale:  #f3f8fb;
+  --gold:       #c9a84c;
+  --gold-light: #f5edda;
+  --white:      #ffffff;
+  --gray-50:    #f8f9fb;
+  --gray-100:   #f0f2f5;
+  --gray-200:   #e2e5ea;
+  --gray-400:   #9ca3af;
+  --gray-600:   #555d6b;
+  --gray-800:   #2a2f38;
+  --gray-900:   #1a1d23;
+  --text:       #2a2f38;
+  --text-light: #555d6b;
+  --radius:     8px;
+  --radius-lg:  16px;
+  --shadow:     0 1px 3px rgba(0,0,0,0.06), 0 4px 12px rgba(0,0,0,0.04);
+  --max-w:      780px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  color: var(--text);
+  line-height: 1.9;
+  font-size: 16px;
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--blue); }
+.container { max-width: var(--max-w); margin: 0 auto; padding: 0 24px; }
+.container-wide { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+/* HEADER */
+.site-header { background: var(--white); border-bottom: 1px solid var(--gray-200); padding: 12px 0; position: sticky; top: 0; z-index: 100; }
+.site-header .container-wide { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.site-logo-text { font-size: 14px; font-weight: 700; color: var(--navy); text-decoration: none; }
+.site-nav { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+.site-nav a { font-size: 13px; font-weight: 500; color: var(--gray-600); text-decoration: none; transition: color 0.2s; }
+.site-nav a:hover { color: var(--blue); }
+.site-nav .nav-cta { background: var(--blue); color: var(--white); padding: 8px 18px; border-radius: 6px; font-weight: 700; font-size: 12px; }
+.site-nav .nav-cta:hover { background: var(--navy); }
+.nav-toggle { display: none; background: none; border: none; cursor: pointer; padding: 4px; }
+.nav-toggle svg { width: 24px; height: 24px; color: var(--navy); }
+@media (max-width: 768px) {
+  .site-nav { display: none; }
+  .site-nav.open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); padding: 16px 24px; border-bottom: 1px solid var(--gray-200); box-shadow: var(--shadow); }
+  .nav-toggle { display: block; }
+}
+
+/* ARTICLE */
+.article-hero { background: var(--blue-pale); padding: 48px 0 32px; border-bottom: 1px solid var(--gray-200); }
+.breadcrumb { font-size: 12px; color: var(--text-light); margin-bottom: 16px; }
+.breadcrumb a { color: var(--text-light); text-decoration: none; }
+.breadcrumb a:hover { color: var(--blue); }
+.article-tags-top { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.article-tag-plain { font-size: 11px; font-weight: 700; background: var(--blue-light); color: var(--blue); padding: 3px 10px; border-radius: 4px; }
+.article-h1 { font-family: 'Noto Serif JP', serif; font-size: clamp(24px, 3.4vw, 34px); font-weight: 900; color: var(--navy-deep); line-height: 1.4; margin-bottom: 20px; }
+.article-meta { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; font-size: 13px; color: var(--text-light); }
+.article-meta time { font-weight: 700; color: var(--navy-deep); }
+
+.article-body { padding: 48px 0 24px; }
+.article-body h2 { font-family: 'Noto Serif JP', serif; font-size: clamp(20px, 2.6vw, 26px); font-weight: 900; color: var(--navy-deep); line-height: 1.5; margin: 48px 0 18px; padding-bottom: 8px; border-bottom: 2px solid var(--blue-light); }
+.article-body h3 { font-size: 18px; font-weight: 700; color: var(--navy-deep); margin: 32px 0 12px; }
+.article-body p { margin-bottom: 18px; }
+.article-body ul { margin: 0 0 18px 24px; }
+.article-body ul li { margin-bottom: 8px; }
+.article-body ol { margin: 0 0 18px 24px; }
+.article-body ol li { margin-bottom: 8px; }
+.article-body strong { color: var(--navy-deep); font-weight: 700; }
+.article-body blockquote { margin: 20px 0; padding: 14px 20px; border-left: 4px solid var(--blue); background: var(--blue-pale); color: var(--text); font-size: 15px; line-height: 1.9; border-radius: 0 var(--radius) var(--radius) 0; }
+.article-body blockquote + blockquote { margin-top: 12px; }
+.article-body figure { margin: 32px 0; background: var(--gray-50); border: 1px solid var(--gray-200); border-radius: var(--radius); padding: 16px; }
+.article-body figure img, .article-body figure svg { margin: 0 auto; display: block; max-width: 100%; height: auto; }
+.article-body figcaption { font-size: 12px; color: var(--text-light); margin-top: 10px; text-align: center; line-height: 1.7; }
+.article-source { background: var(--gray-50); border-left: 3px solid var(--blue); padding: 12px 16px; margin: 24px 0 32px; font-size: 13.5px; color: var(--text-light); line-height: 1.8; border-radius: 0 var(--radius) var(--radius) 0; }
+.article-source strong { color: var(--navy-deep); }
+.article-lead { font-size: 16.5px; line-height: 2; color: var(--text); margin-bottom: 20px; }
+.article-lead + .article-lead { margin-top: 20px; }
+.article-lead-box { border-left: 4px solid var(--blue); background: var(--blue-pale); padding: 20px 24px; margin: 24px 0; border-radius: 0 var(--radius) var(--radius) 0; }
+.article-lead-box__label { font-weight: 700; color: var(--blue); margin: 0 0 10px; font-size: 13px; letter-spacing: 1px; }
+.article-lead-box__list { margin: 0; padding-left: 22px; }
+.article-lead-box__list li { margin: 8px 0; line-height: 1.85; font-size: 14.5px; color: var(--text); overflow-wrap: break-word; }
+.article-lead-box__list li strong { color: var(--navy-deep); }
+.article-toc { background: var(--gray-50); border: 1px solid var(--gray-200); padding: 18px 24px 18px 22px; margin: 24px 0 40px; border-radius: var(--radius); }
+.article-toc__label { font-weight: 700; color: var(--navy-deep); margin: 0 0 8px; font-size: 13px; letter-spacing: 1px; }
+.article-toc__list { margin: 0; padding-left: 22px; font-size: 14px; }
+.article-toc__list li { margin: 4px 0; line-height: 1.8; overflow-wrap: break-word; }
+.article-toc__list a { color: var(--blue); text-decoration: none; }
+.article-toc__list a:hover { text-decoration: underline; }
+.data-table-wrap { overflow-x: auto; margin: 24px 0; }
+.data-table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 480px; }
+.data-table th, .data-table td { padding: 10px 14px; border-bottom: 1px solid var(--gray-200); text-align: left; }
+.data-table th { background: var(--navy-deep); color: var(--white); font-weight: 700; font-size: 12px; letter-spacing: 1px; }
+.data-table td.num { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--navy-deep); }
+.data-table tr.avg-row td { background: var(--blue-pale); font-weight: 700; color: var(--navy-deep); }
+.data-table tr:hover td { background: var(--gray-50); }
+.data-table caption { caption-side: top; text-align: left; font-size: 13px; font-weight: 700; color: var(--navy-deep); padding: 0 0 8px; }
+
+/* 図3: スライド2枚組 */
+.slide-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-items: start; }
+.slide-pair img { width: 100%; height: auto; border-radius: 4px; }
+@media (max-width: 640px) {
+  .slide-pair { grid-template-columns: 1fr; }
+}
+
+.glossary { background: var(--blue-pale); padding: 40px 0; margin-top: 48px; }
+.glossary h2 { font-family: 'Noto Serif JP', serif; font-size: 22px; font-weight: 900; color: var(--navy-deep); margin-bottom: 20px; }
+.glossary dl { margin: 0; }
+.glossary dt { font-weight: 700; color: var(--navy-deep); margin-top: 18px; margin-bottom: 4px; font-size: 15px; }
+.glossary dd { margin: 0 0 8px 0; color: var(--text); font-size: 14.5px; line-height: 1.85; }
+
+/* CTA */
+.cta-section { background: linear-gradient(165deg, var(--navy-deep) 0%, var(--blue) 100%); color: var(--white); padding: 56px 0; text-align: center; }
+.cta-section h2 { font-family: 'Noto Serif JP', serif; font-size: 24px; font-weight: 900; margin-bottom: 12px; }
+.cta-section p { color: #b8d4e8; margin-bottom: 24px; font-size: 15px; }
+.cta-actions { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 20px; }
+.cta-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 30px; border-radius: 6px; font-weight: 700; font-size: 15px; text-decoration: none; transition: all 0.2s; }
+.cta-btn.primary { background: var(--gold); color: var(--navy-deep); }
+.cta-btn.primary:hover { background: #d4b45a; transform: translateY(-1px); }
+.cta-btn.secondary { background: rgba(255,255,255,0.1); color: var(--white); border: 1px solid rgba(255,255,255,0.3); }
+.cta-btn.secondary:hover { background: rgba(255,255,255,0.18); }
+.cta-form-note { margin-top: 14px; font-size: 12px; color: rgba(255,255,255,0.75); }
+
+.site-footer { background: var(--navy-deep); color: rgba(255,255,255,0.5); padding: 32px 0; font-size: 12px; text-align: center; line-height: 1.8; }
+.site-footer a { color: rgba(255,255,255,0.6); text-decoration: none; }
+.site-footer a:hover { color: var(--white); }
+
+@media (max-width: 640px) {
+  .article-hero { padding: 32px 0 24px; }
+  .article-body { padding: 32px 0 16px; }
+  .article-body figure { padding: 8px; }
+  .cta-section { padding: 40px 0; }
+  .cta-section h2 { font-size: 20px; }
+}
+/* この記事用 */
+.article-body figure.figure-portrait img { max-width: 480px; width: 100%; }
+.cta-sub { margin-top: 40px; padding-top: 32px; border-top: 1px solid rgba(255,255,255,0.2); }
+.cta-sub p { font-size: 14px; margin-bottom: 8px; }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <div class="container-wide">
+    <a href="/" class="site-logo-text">オカピー・パートナーズ</a>
+    <button class="nav-toggle" onclick="document.querySelector('.site-nav').classList.toggle('open')" aria-label="メニュー">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+    <nav class="site-nav">
+      <a href="/#services">サービス</a>
+      <a href="/service/">メニュー・料金</a>
+      <a href="/seminar/">セミナー・研修</a>
+      <a href="/insights/">実務ノート</a>
+      <a href="/#about">プロフィール</a>
+      <a href="https://forms.gle/NRzEEgxwAYDsYU4H9" class="nav-cta" target="_blank" rel="noopener" onclick="gtag('event', 'click_contact_form', {'event_category': 'cta'});">30分無料相談</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ARTICLE HERO -->
+<section class="article-hero">
+  <div class="container">
+    <p class="breadcrumb">
+      <a href="/">ホーム</a> ／ <a href="/insights/">実務ノート</a> ／ 2時間の支援のあと、社長はシフト管理の仕組みを自分で作った ── 生成AIでECの日報を自動化した事例
+    </p>
+    <div class="article-tags-top" aria-label="タグ">
+      <span class="article-tag-plain">支援事例</span>
+      <span class="article-tag-plain">生成AI</span>
+      <span class="article-tag-plain">業務自動化</span>
+    </div>
+    <h1 class="article-h1">2時間の支援のあと、社長はシフト管理の仕組みを自分で作った ── 生成AIでECの日報を自動化した事例</h1>
+    <div class="article-meta">
+      <time datetime="2026-12-08">公開：2026年12月8日</time>
+      <span>著者：岡 実（中小企業診断士／オカピー・パートナーズ代表）</span>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLE BODY -->
+<article class="article-body">
+  <div class="container">
+    <p class="article-lead">「おかさん、できちゃいました」</p>
+    <p class="article-lead">ある朝、生成AIの活用を支援しているECサイトの社長から、こんなLINEが届きました。2週間前に一緒に作った「日報を毎朝メールで届ける仕組み」と同じ方法で、今度は従業員さんのシフト希望を集める仕組みを、ご自身で作ったという知らせでした。</p>
+    <p class="article-lead">この記事では、最初の2時間で何をしたのか、そして社長がなぜ次の仕組みを自分で作れたのかを書きます。</p>
+
+    <h2 id="komarigoto">最初の困りごと：数字を確かめられる人が限られていた</h2>
+    <p>支援先は、ECサイト（オンラインショップ）を運営する事業者です。ウェブショップのアクセス数や売上は、そのたびに手作業で確認しなければならず、確認できる人も限られていました。</p>
+
+    <h2 id="nijikan">2時間でやったこと：毎朝、数字とひと言が届く仕組み</h2>
+    <p>使ったのは、次の3つの組み合わせです。</p>
+    <ul>
+      <li>Googleアナリティクス4とBigQuery：ウェブショップのアクセスと購入を記録し、毎日ためておく場所</li>
+      <li>Google Apps Script（GAS）：毎朝自動で集計して日報を作り、メールやチャットで送るプログラム</li>
+      <li>生成AI：Claude がプログラムと設定手順を作り、Gemini が毎朝の数字から気づきを一言で書く</li>
+    </ul>
+    <p>手を動かしたのは社長です。設定画面を開き、生成AIが書いたプログラムを貼り付けて、動かしました。私は横で、詰まったところの助言と、何を分析するかの提案をしました。</p>
+    <p>分析の例として決めたのは、「閲覧数が多いのに売上が少ない商品の上位3つ」です。見られているのに買われていない商品は、写真、説明、価格のどこかに手を入れる余地があります。毎朝届く日報の件名は「昨日のウェブショップの様子」。前日の訪問数、売れ筋の商品、この「見られているのに売れていない商品」、今月の売上と目標、そしてGeminiが書く一言が並び、社長とスタッフに届きます。ここまでを2時間で動かしました。</p>
+    <figure>
+      <img src="/assets/img/insights/ec-nippo-jisaku-2026/01-nippo-shikumi.png" alt="ウェブショップのアクセスと売上を、Googleアナリティクス4・BigQuery・Google Apps Scriptで毎朝集計し、Geminiの一言を添えて社長とスタッフに届ける仕組みの図" width="1280" height="960" fetchpriority="high">
+      <figcaption>日報が動く仕組み。プログラムと設定手順は、生成AIのClaudeに指示しながら、お店の方と一緒に組み立てました。</figcaption>
+    </figure>
+
+    <h2 id="shift">2週間後：シフト希望の入力システムを自作</h2>
+    <p>それまで使っていた無料のシフト管理サービスが有料になると知り、社長はほかのサービスに乗り換えるのではなく、自分で作ることにしました。スタッフはスマートフォンから希望を入れ、管理する側には一覧表が自動でできあがる。そんな仕組みを、Googleスプレッドシートと、そこに付いている Google Apps Script だけで作りました。</p>
+    <p>社長は「恐ろしく簡単。どんどん改善が出来ました」と話しています。</p>
+
+    <h2 id="naze">なぜ、社長は次の仕組みを自分で作れたのか</h2>
+    <p>シフトの仕組みづくりには、私は一切関わっていません。振り返ると、最初の2時間に理由が3つあったと思います。</p>
+    <ol>
+      <li><strong>最初に「動くもの」を1つ持った。</strong>説明を聞いただけでなく、毎朝メールが届く仕組みが実際に手元で動いていました。</li>
+      <li><strong>自分の手で設定した。</strong>プログラムを貼り付け、動かし、止まったら生成AIに聞き直す。その一連を、社長自身が一度やっていました。</li>
+      <li><strong>型が見えた。</strong>「データをスプレッドシートやデータベースに置き、GASで決まった処理をさせる」という型は、日報にもシフトにも使えます。社長は、日報で覚えた型を別の困りごとに当てはめました。</li>
+    </ol>
+    <p>生成AIが優れているのは確かです。ただ、「もしかしたら、こんなこともできるかも」と思いついて、実際に試したのは社長です。</p>
+    <p>診断士の日の講演で、「小さいからできない」から「小さいから試せる」へ、という話をしました。生成AIで試す手間と費用が下がり、決める人が現場の近くにいる小さな会社ほど、すぐ次を試せる。社長の2週間は、その実例でした。</p>
+    <p>→ 関連記事：<a href="/insights/shindanshi-no-hi-2026/">「小さいからできない」から「小さいから試せる」へ ― 診断士の日に話したこと</a></p>
+
+    <h2 id="shien">支援する側として考えたこと</h2>
+    <p>一度の支援で、次の一手を自分で打てるようになる。支援する側としては、これが一番うれしい結果です。答えや完成品をお渡しするより、手順と型を持ち帰っていただくことを大事にしています。</p>
+
+    <h2 id="goirai">同じような支援をご希望の方へ</h2>
+    <p>「自社の仕事を、生成AIで1つ形にしてみたい」という方向けに、2時間のハンズオン支援を用意しています。持ち込んでいただくのは、実際の仕事を1つ。手を動かすのはご本人で、私は横につきます。</p>
+    <p>→ <a href="/service/#ai-handson">生成AIハンズオン支援（2時間）の詳細</a></p>
+  </div>
+</article>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2>ご相談のご案内</h2>
+    <p>生成AIで試してみたい仕事があれば、まずは無料の30分ヒアリングで、お気軽にご相談ください。</p>
+    <div class="cta-actions">
+      <a href="https://forms.gle/NRzEEgxwAYDsYU4H9" class="cta-btn primary" target="_blank" rel="noopener" onclick="gtag('event', 'click_contact_form', {'event_category': 'cta'});">30分無料相談を申し込む</a>
+      <a href="https://oka-pi.com/seminar/" class="cta-btn secondary" onclick="gtag('event', 'click_cta_seminar', {'event_category': 'cta'});">研修・セミナーのご案内を見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container-wide">
+    <strong>オカピー・パートナーズ</strong>（代表：岡 実） ／ Okapi Partners<br>
+    〒524-0042 滋賀県守山市焔魔堂町（全国オンライン対応・滋賀関西中心に訪問可）<br>
+    <a href="mailto:contact@oka-pi.com">contact@oka-pi.com</a> ／
+    TEL <a href="tel:08058161996" onclick="gtag('event','click_tel');">080-5816-1996</a>（平日 8:00〜18:00）<br>
+    <span style="font-size: 0.85rem; opacity: 0.8;">※セミナー・研修中、訪問中は折り返しいたします。</span><br>
+    <a href="https://oka-pi.com/" target="_blank">oka-pi.com</a> ／
+    <a href="https://share.google/Z3fIjpnJRnKWcKA9M" target="_blank" rel="noopener noreferrer">Googleビジネスプロフィール・クチコミ</a><br>
+    <span style="margin-top: 8px; display: inline-block; font-size: 0.85rem; opacity: 0.8;">適格請求書発行事業者 登録番号：T7810762096187</span><br>
+    <span style="margin-top: 4px; display: inline-block;">© 2024-2026 Oka-pi Partners. All Rights Reserved.</span>
+  </div>
+</footer>
+
+</body>
+</html>
