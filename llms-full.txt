@@ -142,9 +142,13 @@ Googleビジネスプロフィール整備、LINE公式アカウント構築（�
   第1回「答えがすぐ出る時代に、なぜ自分で考えるのか」
   （https://oka-pi.com/insights/ai-thinking-judgment/01/）、
   第2回「整った答えほど危ない」（2026年11月16日）
-  （https://oka-pi.com/insights/ai-thinking-judgment/02/）を公開中。
+  （https://oka-pi.com/insights/ai-thinking-judgment/02/）、
+  第3回「正解が分からないことを、どう決めるか。意思決定の5つの手順と、AIの使いどころ」
+  （2026年12月24日、https://oka-pi.com/insights/ai-thinking-judgment/03/）を公開中。
   第2回は、PLCの商品企画で40社を調べた事実を当時と同じ形で生成AIに渡し、
   返ってきた整った答えを空・雨・傘（事実・解釈・行動）に分けて読んだ回。
+  第3回は、商品企画での値決めの経験を例に、3C・4Pを使った意思決定の5つの手順と、
+  それぞれのAIの使いどころを例文つきで書いた回。
 
 ## 相談・お問い合わせ
 - 生成AIハンズオン支援: 2時間 33,000円（税込）から。事業者の実際の仕事を1つ持ち込み、本人が手を動かしながら生成AIで形にする（日報の自動送信、提案資料の作成、スプレッドシート作業の自動化など）。https://oka-pi.com/service/#ai-handson
