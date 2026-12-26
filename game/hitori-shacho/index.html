@@ -1,0 +1,1187 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="ひとり社長になって3ラウンドの経営を体験する、約5分のゲームです。">
+<link rel="icon" href="data:,">
+<title>ひとり社長経営ゲーム</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Zen+Maru+Gothic:wght@700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#eef3ef; --card:#ffffff; --card2:#f6f9f6;
+    --ink:#17352e; --sub:#5a6f68; --line:#d8e2da;
+    --teal:#177e6c; --teal-dark:#0f5f51; --teal-tint:#e2f1ec;
+    --amber:#e8a33d; --amber-tint:#fdf1dc;
+    --coral:#d95f4b; --coral-tint:#fbe9e5;
+    --shadow:0 10px 30px rgba(23,53,46,.10);
+    --radius:20px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#101a17; --card:#1a2622; --card2:#212f2a;
+      --ink:#e8f1ec; --sub:#a7bab1; --line:#31423b;
+      --teal:#3dbfa4; --teal-dark:#3dbfa4; --teal-tint:#1d3830;
+      --amber:#f0b45a; --amber-tint:#3a2f1c;
+      --coral:#ef8a76; --coral-tint:#3c2723;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Noto Sans JP",system-ui,sans-serif;
+    line-height:1.6;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button{font-family:inherit; cursor:pointer; min-height:2.75rem}
+  button:focus-visible{outline:3px solid var(--amber); outline-offset:2px}
+  .wrap{max-width:600px; margin:0 auto; padding:14px 16px 28px}
+  @media (min-width:900px){ .wrap{max-width:640px; padding-top:28px} }
+
+  /* progress */
+  .progress{display:flex; align-items:center; gap:10px; margin:2px 2px 14px}
+  .progress .plabel{font-size:.82rem; font-weight:700; color:var(--sub); white-space:nowrap}
+  .dots{display:flex; gap:6px; flex:1}
+  .dot{height:8px; flex:1; border-radius:99px; background:var(--line)}
+  .dot.on{background:var(--teal)}
+  .dot.now{background:var(--amber)}
+  .cashchip{font-size:.82rem; font-weight:900; background:var(--card); border:1.5px solid var(--line);
+    border-radius:99px; padding:4px 12px; white-space:nowrap; font-variant-numeric:tabular-nums}
+
+  .screen{display:none}
+  .screen.active{display:block; animation:in .35s ease}
+  @keyframes in{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion:reduce){ .screen.active{animation:none} *{transition:none!important} }
+
+  .card{background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px 20px}
+  .card + .card{margin-top:14px}
+  h1,h2{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif; line-height:1.35; margin:0}
+  h1{font-size:1.65rem; font-weight:900}
+  h2{font-size:1.32rem; font-weight:900}
+  h1:focus,h2:focus{outline:none}
+  .lead{color:var(--sub); margin:10px 0 0; font-size:.98rem}
+  .roundtag{display:inline-block; font-size:.78rem; font-weight:900; letter-spacing:.04em;
+    background:var(--teal-tint); color:var(--teal-dark); border-radius:99px; padding:3px 12px; margin-bottom:10px}
+  .roundtag.ai{background:var(--amber-tint); color:#9a6414}
+  @media (prefers-color-scheme:dark){ .roundtag.ai{color:var(--amber)} }
+
+  .resources{display:flex; gap:10px; margin:18px 0 4px}
+  .resource{flex:1; background:var(--card2); border:1.5px solid var(--line); border-radius:16px;
+    padding:12px 8px; text-align:center}
+  .resource .num{font-family:"Zen Maru Gothic",sans-serif; font-size:1.35rem; font-weight:900; line-height:1.2}
+  .resource .unit{font-size:.8rem; font-weight:700; color:var(--sub)}
+  .resource .cap{font-size:.75rem; color:var(--sub); margin-top:2px}
+
+  .rounds{margin:16px 0 2px; display:grid; gap:8px}
+  .roundrow{display:flex; gap:12px; align-items:flex-start; background:var(--card2);
+    border:1.5px solid var(--line); border-radius:14px; padding:11px 14px}
+  .roundrow .rn{flex:none; width:30px; height:30px; border-radius:50%; background:var(--teal); color:#fff;
+    font-weight:900; display:grid; place-items:center; font-size:.9rem; margin-top:2px}
+  .roundrow:nth-child(2) .rn{background:var(--amber); color:#4a3205}
+  .roundrow:nth-child(3) .rn{background:var(--coral)}
+  .roundrow b{display:block; font-size:.96rem}
+  .roundrow span{font-size:.85rem; color:var(--sub)}
+
+  .q{font-weight:900; font-size:1.02rem; margin:20px 0 10px}
+  .choices{display:grid; gap:10px}
+  .choice{display:flex; gap:13px; align-items:flex-start; text-align:left; width:100%;
+    background:var(--card); border:2px solid var(--line); border-radius:16px; padding:15px 16px;
+    color:var(--ink); font-size:1rem; transition:border-color .15s, background .15s}
+  .choice:hover{border-color:var(--teal)}
+  .choice .ic{flex:none; width:42px; height:42px; border-radius:12px; background:var(--teal-tint);
+    color:var(--teal-dark); display:grid; place-items:center}
+  .choice .ic svg{width:23px; height:23px}
+  .choice b{display:block; font-size:1.02rem; line-height:1.4}
+  .choice small{display:block; color:var(--sub); font-size:.86rem; margin-top:2px; line-height:1.5}
+  .choice .tag{display:inline-block; margin-top:6px; font-size:.78rem; font-weight:900; color:var(--teal-dark);
+    background:var(--teal-tint); border-radius:99px; padding:3px 10px; white-space:nowrap}
+  .choice .tag.cost{color:#9a6414; background:var(--amber-tint)}
+  @media (prefers-color-scheme:dark){ .choice .tag.cost{color:var(--amber)} }
+  .choice.selected{border-color:var(--teal); background:var(--teal-tint)}
+  .choice.selected .ic{background:var(--teal); color:#fff}
+  .choice .check{flex:none; margin-left:auto; width:26px; height:26px; border-radius:50%;
+    border:2px solid var(--line); display:grid; place-items:center; color:#fff; font-size:.85rem; font-weight:900}
+  .choice.selected .check{background:var(--teal); border-color:var(--teal)}
+  .choice .check::after{content:"✓"; opacity:0}
+  .choice.selected .check::after{opacity:1}
+
+  .group-head{font-weight:900; font-size:.98rem; color:var(--teal-dark); margin:12px 2px 0}
+  .group-head:first-child{margin-top:0}
+  .counter{font-size:.9rem; font-weight:700; color:var(--sub); margin:12px 2px 0; text-align:center}
+  .counter b{color:var(--teal-dark); font-size:1.05rem}
+
+  /* allocation */
+  .remain{position:sticky; top:10px; z-index:5; background:var(--ink); color:#fff; border-radius:16px;
+    padding:13px 18px; display:flex; align-items:center; justify-content:space-between; box-shadow:var(--shadow)}
+  @media (prefers-color-scheme:dark){ .remain{background:#0a120f; border:1.5px solid var(--line)} }
+  .remain .rl{font-size:.88rem; font-weight:700; opacity:.85}
+  .remain .rv{font-family:"Zen Maru Gothic",sans-serif; font-size:1.5rem; font-weight:900; font-variant-numeric:tabular-nums}
+  .remain .rv small{font-size:.85rem}
+  .remain.done{background:var(--teal-dark)}
+  .presets{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 4px}
+  .preset{border:1.5px solid var(--line); background:var(--card); color:var(--ink); border-radius:99px;
+    padding:8px 16px; font-size:.88rem; font-weight:700; min-height:2.5rem}
+  .preset:hover{border-color:var(--teal); color:var(--teal-dark)}
+  .allocrow{display:flex; align-items:center; gap:9px; padding:14px 2px; border-bottom:1.5px solid var(--line)}
+  .allocrow:last-child{border-bottom:none}
+  .allocrow .ic{flex:none; width:38px; height:38px; border-radius:12px; background:var(--teal-tint);
+    color:var(--teal-dark); display:grid; place-items:center}
+  .allocrow .ic svg{width:23px; height:23px}
+  .allocrow .info{flex:1; min-width:0}
+  .allocrow .info b{display:block; font-size:.96rem; line-height:1.35}
+  .allocrow .info small{color:var(--sub); font-size:.78rem; white-space:nowrap}
+  .allocbar{height:7px; border-radius:99px; background:var(--line); margin-top:7px; overflow:hidden}
+  .allocbar i{display:block; height:100%; background:var(--teal); border-radius:99px; transition:width .2s}
+  .stepper{display:flex; align-items:center; gap:6px; flex:none}
+  .stepbtn{width:42px; height:42px; border-radius:50%; border:2px solid var(--line); background:var(--card);
+    color:var(--teal-dark); font-size:1.3rem; font-weight:900; line-height:1; display:grid; place-items:center; padding:0}
+  .stepbtn:active{background:var(--teal-tint)}
+  .stepbtn:disabled{opacity:.3; cursor:default}
+  .hours{width:52px; white-space:nowrap; text-align:center; font-family:"Zen Maru Gothic",sans-serif; font-weight:900;
+    font-size:1.25rem; font-variant-numeric:tabular-nums}
+  .hours small{font-size:.72rem; color:var(--sub); font-family:"Noto Sans JP",sans-serif; font-weight:700}
+
+  /* event */
+  .eventbox{background:var(--coral-tint); border:2px solid var(--coral); border-radius:16px; padding:16px 18px; margin:14px 0 4px}
+  .eventbox.good{background:var(--amber-tint); border-color:var(--amber)}
+  .eventbox .et{font-weight:900; font-size:1.05rem; display:flex; gap:9px; align-items:center}
+  .eventbox .et svg{width:22px; height:22px; flex:none}
+  .eventbox p{margin:7px 0 0; font-size:.94rem}
+
+  /* results */
+  .bigsales{text-align:center; padding:8px 0 2px}
+  .bigsales .cap{font-size:.85rem; font-weight:700; color:var(--sub)}
+  .bigsales .val{font-family:"Zen Maru Gothic",sans-serif; font-size:2.9rem; font-weight:900; line-height:1.15;
+    font-variant-numeric:tabular-nums}
+  .bigsales .val small{font-size:1.1rem}
+  .bigsales .delta{font-weight:900; color:var(--teal-dark); font-size:.95rem}
+  .stats{display:grid; gap:13px; margin-top:18px}
+  .stat .srow{display:flex; justify-content:space-between; align-items:baseline; font-size:.9rem}
+  .stat .srow b{font-size:.94rem}
+  .stat .srow .sv{font-weight:900; font-variant-numeric:tabular-nums}
+  .stat .srow .sv small{color:var(--sub); font-weight:700; font-size:.78rem}
+  .bar{height:11px; border-radius:99px; background:var(--line); overflow:hidden; margin-top:5px}
+  .bar i{display:block; height:100%; border-radius:99px; transition:width .7s ease}
+  .bar .fill-teal{background:var(--teal)} .bar .fill-amber{background:var(--amber)} .bar .fill-coral{background:var(--coral)}
+  .note{background:var(--card2); border:1.5px solid var(--line); border-radius:14px; padding:13px 16px;
+    font-size:.92rem; margin-top:16px}
+  .note b{color:var(--teal-dark)}
+  .neglect{margin:8px 0 0; padding:0; list-style:none; display:grid; gap:6px}
+  .neglect li{display:flex; gap:9px; align-items:center; font-size:.94rem}
+  .neglect li::before{content:""; flex:none; width:8px; height:8px; border-radius:50%; background:var(--coral)}
+
+  .freed{text-align:center; background:var(--amber-tint); border:2px solid var(--amber);
+    border-radius:18px; padding:18px 16px; margin-top:16px}
+  .freed .cap{font-size:.88rem; font-weight:700}
+  .freed .val{font-family:"Zen Maru Gothic",sans-serif; font-size:2.5rem; font-weight:900; line-height:1.2}
+  .freed .val small{font-size:1rem}
+  .freed p{margin:4px 0 0; font-size:.9rem; color:var(--sub)}
+
+  /* final */
+  .diagnosis{text-align:center; padding:6px 0 2px}
+  .diagnosis .cap{font-size:.85rem; font-weight:700; color:var(--sub)}
+  .diagnosis .type{font-family:"Zen Maru Gothic",sans-serif; font-size:1.85rem; font-weight:900; color:var(--teal-dark); line-height:1.3}
+  .diagnosis p{margin:8px 0 0; font-size:.95rem}
+  .compare{margin-top:18px; display:grid; gap:15px}
+  .cmp .crow{display:flex; justify-content:space-between; align-items:baseline; font-size:.9rem}
+  .cmp .crow b{font-size:.94rem}
+  .cmp .vals{font-variant-numeric:tabular-nums; font-weight:700}
+  .cmp .vals .arrow{color:var(--sub); margin:0 5px}
+  .cmp .vals .to{font-weight:900; font-size:1.05rem}
+  .chip{display:inline-block; font-size:.85rem; font-weight:900; border-radius:99px; padding:3px 11px; margin-left:7px; vertical-align:2px}
+  .chip.up{background:var(--teal-tint); color:var(--teal-dark)}
+  .chip.down{background:var(--coral-tint); color:var(--coral)}
+  .cmpbars{display:grid; gap:4px; margin-top:6px}
+  .cmpbar{display:flex; align-items:center; gap:8px; font-size:.72rem; color:var(--sub); font-weight:700}
+  .cmpbar .lab{width:52px; flex:none; text-align:right}
+  .cmpbar .bar{flex:1; margin-top:0; height:9px}
+  .cmpbar .bar i{background:var(--sub)}
+  .cmpbar.r3 .bar i{background:var(--teal)}
+  .cmpbar.r3.fatigue .bar i{background:var(--amber)}
+  .cmp .reason{font-size:.88rem; color:var(--sub); margin-top:7px}
+  .freed.final-freed{margin-top:18px; padding:20px 16px}
+  .freed .used{font-size:1.12rem; font-weight:900; color:var(--ink); line-height:1.55; margin-top:6px}
+  .final-question{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif; font-size:1.22rem; font-weight:900;
+    text-align:center; background:var(--teal-tint); color:var(--teal-dark);
+    border-radius:16px; padding:18px 16px; margin:16px 0 0; line-height:1.5}
+
+  /* share card: one screen to show each other */
+  .share-hint{text-align:center; font-size:.86rem; font-weight:700; color:var(--sub); margin:10px 4px 0}
+  .card.share-card{padding:0; overflow:hidden; border:3px solid var(--type-color,var(--teal))}
+  .theme-attack{--type-color:#d95f4b; --type-tint:#fbe9e5}
+  .theme-trust{--type-color:#177e6c; --type-tint:#e2f1ec}
+  .theme-craft{--type-color:#b97914; --type-tint:#fdf1dc}
+  .theme-rest{--type-color:#4e8a5a; --type-tint:#e6f2e7}
+  .theme-balance{--type-color:#4a7396; --type-tint:#e7eef5}
+  @media (prefers-color-scheme:dark){
+    .theme-attack{--type-color:#ef8a76; --type-tint:#3c2723}
+    .theme-trust{--type-color:#3dbfa4; --type-tint:#1d3830}
+    .theme-craft{--type-color:#f0b45a; --type-tint:#3a2f1c}
+    .theme-rest{--type-color:#8fce9d; --type-tint:#22352a}
+    .theme-balance{--type-color:#93b8d8; --type-tint:#22303d}
+  }
+  .share-head{background:var(--type-tint); text-align:center; padding:16px 18px 13px}
+  .share-head .roundtag{margin-bottom:12px; background:var(--card)}
+  .type-icon{width:56px; height:56px; border-radius:50%; background:var(--type-color); color:#fff;
+    display:grid; place-items:center; margin:0 auto 8px}
+  @media (prefers-color-scheme:dark){ .type-icon{color:#14201c} }
+  .type-icon svg{width:30px; height:30px}
+  .share-head .cap{font-size:.84rem; font-weight:700; color:var(--sub)}
+  .share-head .type{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif; font-size:1.95rem;
+    font-weight:900; line-height:1.25; color:var(--type-color)}
+  .biz-pill{display:inline-block; margin-top:8px; font-size:.9rem; font-weight:900;
+    background:var(--card); border:1.5px solid var(--line); border-radius:99px; padding:4px 16px}
+  .share-body{padding:13px 16px 15px}
+  .pick-label{font-size:.8rem; font-weight:900; color:var(--sub); text-align:center; margin:0 0 7px}
+  .pick-row{display:flex; flex-wrap:wrap; gap:7px; justify-content:center}
+  .pick-chip{font-size:.95rem; font-weight:900; line-height:1.35; text-align:center;
+    border-radius:12px; padding:8px 13px; background:var(--amber-tint); color:var(--ink)}
+  .pick-chip.challenge{background:var(--type-tint); border:2px solid var(--type-color); font-size:1.02rem}
+  .freed-line{text-align:center; margin:11px 0 2px; font-weight:900}
+  .freed-line .big{font-family:"Zen Maru Gothic",sans-serif; font-size:1.7rem; line-height:1.2; color:var(--type-color)}
+  .freed-line .big small{font-size:.95rem}
+  .freed-arrow{text-align:center; color:var(--sub); font-weight:900; line-height:1.2; margin:2px 0 8px}
+  .metric-grid{display:grid; grid-template-columns:1fr 1fr; gap:9px; margin-top:13px}
+  .metric{background:var(--card2); border:1.5px solid var(--line); border-radius:16px; padding:9px 10px 10px; text-align:center}
+  .metric .mlabel{font-size:.82rem; font-weight:900; color:var(--sub)}
+  .metric .mval{font-family:"Zen Maru Gothic",sans-serif; font-size:1.65rem; font-weight:900; line-height:1.2; font-variant-numeric:tabular-nums}
+  .metric .mval small{font-size:.85rem}
+  .metric .mdelta{font-size:.88rem; font-weight:900}
+  .metric .mdelta.good{color:var(--teal-dark)}
+  .metric .mdelta.bad{color:var(--coral)}
+  .metric .mdelta.flat{color:var(--sub)}
+  .metric .bar{margin-top:8px; height:8px}
+  .highlight{margin-top:11px; text-align:center; font-weight:900; font-size:1rem; line-height:1.55;
+    background:var(--type-tint); border-radius:14px; padding:12px 14px}
+  .highlight small{display:block; font-size:.8rem; color:var(--sub); font-weight:700}
+  .detail-title{font-size:1.12rem}
+
+  details.lecturer{margin-top:14px; background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow); padding:4px 20px}
+  details.lecturer summary{cursor:pointer; font-weight:900; padding:14px 0; min-height:2.75rem; display:flex; align-items:center}
+  details.lecturer ol{margin:0 0 16px; padding-left:1.3em; display:grid; gap:7px; font-size:.93rem}
+  .meta{font-size:.8rem; color:var(--sub); text-align:center; margin-top:16px}
+
+  .actionbar.static{position:static; background:none; padding-bottom:10px}
+  .actionbar{position:sticky; bottom:0; z-index:5; margin-top:16px;
+    padding:12px 2px calc(10px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    background:linear-gradient(to top, var(--bg) 78%, transparent)}
+  .primary{width:100%; border:none; border-radius:16px; background:var(--teal); color:#fff;
+    font-size:1.08rem; font-weight:900; padding:16px; box-shadow:0 8px 20px rgba(23,126,108,.35)}
+  .primary:active{transform:translateY(1px)}
+  .primary:disabled{background:var(--line); color:var(--sub); box-shadow:none; cursor:default}
+  .secondary{width:100%; border:2px solid var(--teal); border-radius:16px; background:var(--card);
+    color:var(--teal-dark); font-size:1rem; font-weight:900; padding:14px; margin-top:10px}
+  .ghost{width:100%; border:none; background:none; color:var(--sub); font-weight:700; font-size:.92rem; padding:12px; margin-top:4px}
+  .copied{text-align:center; font-size:.88rem; font-weight:700; color:var(--teal-dark); min-height:1.4em; margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="progress" aria-hidden="true">
+    <span class="plabel" id="progressLabel">スタート</span>
+    <div class="dots">
+      <span class="dot" id="dot1"></span><span class="dot" id="dot2"></span><span class="dot" id="dot3"></span>
+    </div>
+    <span class="cashchip" id="cashChip">資金 30万円</span>
+  </div>
+
+  <!-- 0: intro + business -->
+  <section class="screen" id="scr-intro">
+    <div class="card">
+      <h1 tabindex="-1">ひとり社長経営ゲーム</h1>
+      <p class="lead">あなたは開業したばかりのひとり社長。やることは全部、自分ひとり。限られた時間とお金をどう配るかで、未来が変わります。</p>
+      <div class="resources">
+        <div class="resource"><div class="num">40<span class="unit">時間</span></div><div class="cap">1週間の持ち時間</div></div>
+        <div class="resource"><div class="num">30<span class="unit">万円</span></div><div class="cap">手元資金</div></div>
+        <div class="resource"><div class="num">3<span class="unit">ラウンド</span></div><div class="cap">約5分で終了</div></div>
+      </div>
+      <div class="rounds">
+        <div class="roundrow"><span class="rn">1</span><div><b>自分だけで経営する</b><span>時間とお金の配分を決める</span></div></div>
+        <div class="roundrow"><span class="rn">2</span><div><b>生成AIが加わる</b><span>新しい経営資源をどう使う？</span></div></div>
+        <div class="roundrow"><span class="rn">3</span><div><b>生まれた時間を何に使う？</b><span>手が回らなかったことに挑戦</span></div></div>
+      </div>
+      <p class="q">どんなお店・事業を始めますか？</p>
+      <div class="choices" id="bizChoices"></div>
+    </div>
+    <div class="actionbar">
+      <button class="primary" id="startBtn" disabled>お店を選んでください</button>
+    </div>
+  </section>
+
+  <!-- 1: allocation -->
+  <section class="screen" id="scr-alloc">
+    <div class="card">
+      <span class="roundtag">第1ラウンド｜自分だけで経営</span>
+      <h2 tabindex="-1">週40時間を、どう配りますか？</h2>
+      <p class="lead">まずはこの配分から。変えたいところだけ、＋／−で調整してください。</p>
+      <div style="height:14px"></div>
+      <div class="remain" id="remainBox">
+        <span class="rl" id="remainLabel">配分できました</span>
+        <span class="rv"><span id="remainNum">0</span><small> 時間</small></span>
+      </div>
+      <div class="presets" id="presets"></div>
+      <div id="allocRows"></div>
+    </div>
+    <div class="actionbar">
+      <button class="primary" id="allocNext">この配分で1か月やってみる</button>
+    </div>
+  </section>
+
+  <!-- 2: money -->
+  <section class="screen" id="scr-money">
+    <div class="card">
+      <span class="roundtag">第1ラウンド｜自分だけで経営</span>
+      <h2 tabindex="-1">手元資金30万円、どう使いますか？</h2>
+      <p class="lead">今月のお金の使い道を、ひとつ選んでください。</p>
+      <div style="height:14px"></div>
+      <div class="choices" id="moneyChoices"></div>
+    </div>
+  </section>
+
+  <!-- 3: event 1 -->
+  <section class="screen" id="scr-event1">
+    <div class="card">
+      <span class="roundtag">第1ラウンド｜自分だけで経営</span>
+      <h2 tabindex="-1">事件発生！</h2>
+      <div class="eventbox">
+        <div class="et" id="event1Title"></div>
+        <p>「返事が遅いし、対応も雑じゃないですか？」忙しさのあまり、つい後回しにしていたお客さんからクレームが入りました。</p>
+      </div>
+      <p class="q">どう対応しますか？</p>
+      <div class="choices" id="event1Choices"></div>
+    </div>
+  </section>
+
+  <!-- 4: result 1 -->
+  <section class="screen" id="scr-result1">
+    <div class="card">
+      <span class="roundtag">第1ラウンド 結果</span>
+      <h2 tabindex="-1">1か月やってみた結果</h2>
+      <div id="result1Body"></div>
+      <div class="note">
+        <b>手が回らなかったこと</b>
+        <ul class="neglect" id="neglectList"></ul>
+        <p style="margin:10px 0 0">ひとりでは、どうしても後回しになることが出てきます。</p>
+      </div>
+    </div>
+    <div class="actionbar">
+      <button class="primary" id="toRound2">第2ラウンドへ：生成AIが加わる</button>
+    </div>
+  </section>
+
+  <!-- 5: AI pick -->
+  <section class="screen" id="scr-ai">
+    <div class="card">
+      <span class="roundtag ai">第2ラウンド｜生成AIが加わる</span>
+      <h2 tabindex="-1">生成AIという「経営資源」が増えました</h2>
+      <p class="lead">月3,000円で使える生成AI。どの仕事を任せますか？ <b>2つ</b>選んでください。</p>
+      <div style="height:14px"></div>
+      <div class="choices" id="aiChoices"></div>
+      <p class="counter" aria-live="polite" id="aiCounter"></p>
+    </div>
+    <div class="actionbar">
+      <button class="primary" id="aiNext" disabled>2つ選んでください</button>
+    </div>
+  </section>
+
+  <!-- 6: event 2 -->
+  <section class="screen" id="scr-event2">
+    <div class="card">
+      <span class="roundtag ai">第2ラウンド｜生成AIが加わる</span>
+      <h2 tabindex="-1">問い合わせが急増！</h2>
+      <div class="eventbox good">
+        <div class="et" id="event2Title"></div>
+        <p>情報発信が広まって、新規の問い合わせが一気に増えました。うれしい悲鳴ですが、返信が追いつきません。</p>
+      </div>
+      <p class="q">どう対応しますか？</p>
+      <div class="choices" id="event2Choices"></div>
+    </div>
+  </section>
+
+  <!-- 7: result 2 -->
+  <section class="screen" id="scr-result2">
+    <div class="card">
+      <span class="roundtag ai">第2ラウンド 結果</span>
+      <h2 tabindex="-1">AIを加えた1か月</h2>
+      <div id="result2Body"></div>
+      <div class="freed">
+        <div class="cap">AIのおかげで生まれた時間</div>
+        <div class="val">週 <span id="freedNum">0</span><small> 時間</small></div>
+        <p id="freedDesc"></p>
+      </div>
+    </div>
+    <div class="actionbar">
+      <button class="primary" id="toRound3">第3ラウンドへ：生まれた時間の使い道</button>
+    </div>
+  </section>
+
+  <!-- 8: challenge pick -->
+  <section class="screen" id="scr-challenge">
+    <div class="card">
+      <span class="roundtag">第3ラウンド｜生まれた時間を何に使う？</span>
+      <h2 tabindex="-1">週<span id="challengeHours">0</span>時間、空きました</h2>
+      <p class="lead">今まで手が回らなかったことに挑戦できます。<b>2つ</b>選んでください。</p>
+      <div style="height:14px"></div>
+      <div class="choices" id="challengeChoices"></div>
+      <p class="counter" aria-live="polite" id="challengeCounter"></p>
+    </div>
+    <div class="actionbar">
+      <button class="primary" id="challengeNext" disabled>2つ選んでください</button>
+    </div>
+  </section>
+
+  <!-- 9: event 3 -->
+  <section class="screen" id="scr-event3">
+    <div class="card">
+      <span class="roundtag">第3ラウンド｜生まれた時間を何に使う？</span>
+      <h2 tabindex="-1">思わぬオファー！</h2>
+      <div class="eventbox good">
+        <div class="et" id="event3Title"></div>
+        <p>挑戦の様子を見た地域メディアから取材の依頼が来ました。地元のお店との連携の話も出ています。</p>
+      </div>
+      <p class="q">どうしますか？</p>
+      <div class="choices" id="event3Choices"></div>
+    </div>
+  </section>
+
+  <!-- 10: final -->
+  <section class="screen" id="scr-final">
+    <div class="card share-card" id="shareCard"></div>
+    <p class="share-hint">このカードを隣の人と見せ合って、タイプ・時間の使い道・4つの数字を見比べてみてください。</p>
+    <div class="card">
+      <h2 class="detail-title" tabindex="-1">くわしい変化（第1 → 第3ラウンド）</h2>
+      <p class="lead" id="diagText"></p>
+      <div class="compare" id="compareBody"></div>
+      <div class="note" id="finalNote"></div>
+      <p class="final-question">あなたの事業なら、空いた時間を何に使いますか？</p>
+    </div>
+    <details class="lecturer">
+      <summary>講師メモ：話し合いの問い</summary>
+      <ol>
+        <li>隣の人と見せ合って、タイプや時間の使い道はどう違いましたか？ なぜそれを選びましたか？</li>
+        <li>売上以外で伸びたもの（満足度・未来への種・余裕）は何でしたか？</li>
+        <li>明日から、自分の仕事のどれをAIに任せてみますか？</li>
+      </ol>
+    </details>
+    <div class="actionbar static">
+      <button class="primary" id="copyBtn">結果をコピーして見せ合う</button>
+      <div class="copied" id="copiedMsg" aria-live="polite"></div>
+      <button class="secondary" id="restartBtn">もう一度プレイする</button>
+      <p class="meta">このゲーム自体も、生成AIで作った試作です。</p>
+    </div>
+  </section>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---------- icons (inline SVG, stroke style) ---------- */
+  function svg(path){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+path+'</svg>';}
+  var ICONS = {
+    cafe: svg('<path d="M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M17 10h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8 3c0 1.2-1 1.6-1 2.8M12 3c0 1.2-1 1.6-1 2.8"/>'),
+    maker: svg('<path d="M14.5 6.5a4 4 0 0 1 5.6-3.6l-2.8 2.8 1 2.4 2.4 1a4 4 0 0 1-5.2 3.4L7 21a2.1 2.1 0 0 1-3-3l8.5-8.5a4 4 0 0 1 2-3z"/>'),
+    school: svg('<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/>'),
+    sales: svg('<rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M9 7.5V6a3 3 0 0 1 6 0v1.5M3 13h18"/>'),
+    product: svg('<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/>'),
+    service: svg('<path d="M21 12a8 8 0 0 1-8 8H4l2.3-2.9A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/>'),
+    admin: svg('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8.5 7.5h7M8.5 12h.01M12 12h.01M15.5 12h.01M8.5 15.5h.01M12 15.5h.01M15.5 15.5h.01"/>'),
+    sns: svg('<path d="M3 11v3l4 .5V10.5zM7 10.5 18 5v13l-11-3.5M9.5 15.5V19a2 2 0 0 0 4 0v-2.8"/>'),
+    shield: svg('<path d="M12 3l7 3v6c0 4.4-3 7.4-7 9-4-1.6-7-4.6-7-9V6z"/><path d="M9 12l2 2 4-4"/>'),
+    ad: svg('<circle cx="11" cy="11" r="7"/><circle cx="11" cy="11" r="3"/><path d="M16 16l5 5"/>'),
+    equip: svg('<path d="M4 20h16M6 20V10l6-5 6 5v10"/><path d="M10 20v-5h4v5"/>'),
+    learn: svg('<path d="M12 4 2.5 8.5 12 13l9.5-4.5z"/><path d="M6.5 10.8V16c0 1.7 2.5 3 5.5 3s5.5-1.3 5.5-3v-5.2M21.5 8.5V15"/>'),
+    heart: svg('<path d="M12 20.5S4 15.5 4 9.8A4.6 4.6 0 0 1 12 7a4.6 4.6 0 0 1 8 2.8c0 5.7-8 10.7-8 10.7z"/>'),
+    tag: svg('<path d="M3.5 12.5v-9h9L21 12l-8.5 8.5z"/><circle cx="8" cy="8" r="1.6"/>'),
+    clock: svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
+    spark: svg('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 15.5l.9 2.6 2.6.9-2.6.9L19 22.5l-.9-2.6-2.6-.9 2.6-.9z"/>'),
+    pen: svg('<path d="M16.5 4.5a2.1 2.1 0 0 1 3 3L8 19l-4.2 1.2L5 16z"/>'),
+    mail: svg('<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7 12 13l8.5-6"/>'),
+    doc: svg('<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>'),
+    search: svg('<circle cx="11" cy="11" r="7"/><path d="M16.5 16.5 21 21"/>'),
+    note: svg('<path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/>'),
+    rocket: svg('<path d="M12 15c5-3.5 7-8 7-12-4 0-8.5 2-12 7l-2.5 6.5z"/><circle cx="14" cy="9" r="2"/><path d="M5 15c-1.5.5-2.5 2-2.8 4.8C5 19.5 6.5 18.5 7 17M9 19c.5 1.5 2 2.5 4.8 2.8C13.5 19 12.5 17.5 11 17"/>'),
+    users: svg('<circle cx="9" cy="8.5" r="3.5"/><path d="M3.5 20c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5M16 5.6a3.5 3.5 0 0 1 0 5.8M17.8 15.4c1.6.7 2.7 2.2 3.1 4.6"/>'),
+    gem: svg('<path d="M7 4h10l3.5 5L12 20 3.5 9z"/><path d="M3.5 9h17M12 20 8.5 9 12 4l3.5 5z"/>'),
+    leaf: svg('<path d="M5 19C5 10 11 4.5 20 4c.5 9-5 15-14 15"/><path d="M5 19c2-6 6-10 11-12"/>'),
+    alert: svg('<path d="M12 4 2.8 20h18.4z"/><path d="M12 10v4.5M12 17.2h.01"/>'),
+    bell: svg('<path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/>'),
+    star: svg('<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1.1 5.9L12 16.9l-5.3 2.8 1.1-5.9L3.5 9.7l5.9-.8z"/>'),
+    calendar: svg('<rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15.5l2 2 4-4"/>'),
+    chart: svg('<path d="M4 4v16h16"/><path d="M8 16v-5M12.5 16V8M17 16v-8"/>')
+  };
+
+  /* ---------- data ---------- */
+  var BUSINESSES = [
+    {id:"cafe", icon:"cafe", name:"ちいさなカフェ", desc:"常連さんに愛される店を目指す", base:18, unit:1.0,
+     labels:{product:"メニュー開発", service:"接客・店内対応"}},
+    {id:"maker", icon:"maker", name:"小さなものづくり工房", desc:"こだわりの商品を届ける", base:15, unit:1.08,
+     labels:{product:"商品開発・製作", service:"納品・顧客対応"}},
+    {id:"school", icon:"school", name:"教室・相談サービス", desc:"教えること・相談に乗ることが仕事", base:12, unit:1.15,
+     labels:{product:"講座づくり", service:"受講生・相談対応"}}
+  ];
+
+  var TASKS = [
+    {id:"sales",   icon:"sales",   name:"営業・集客",   desc:"新規客との出会い"},
+    {id:"product", icon:"product", name:"商品づくり",   desc:"品質と魅力"},
+    {id:"service", icon:"service", name:"接客・対応",   desc:"満足とリピート"},
+    {id:"admin",   icon:"admin",   name:"経理・事務",   desc:"お金と書類"},
+    {id:"sns",     icon:"sns",     name:"情報発信",     desc:"知ってもらう発信"}
+  ];
+
+  var PRESETS = [
+    {name:"バランス型", alloc:{sales:8, product:8, service:10, admin:6, sns:8}},
+    {name:"営業がんばる", alloc:{sales:14, product:6, service:8, admin:4, sns:8}},
+    {name:"商品に集中", alloc:{sales:6, product:14, service:10, admin:4, sns:6}},
+    {name:"接客ていねい", alloc:{sales:6, product:8, service:14, admin:6, sns:6}}
+  ];
+
+  function emptyMod(){return {demand:0, capacity:0, quality:0, satisfaction:0, fatigue:0, cost:0, profitBonus:0, salesPct:0, adminRelief:0};}
+  function mergeMod(a,b){var m=emptyMod(); for(var k in m){m[k]=(a[k]||0)+(b[k]||0);} return m;}
+
+  var MONEY = [
+    {id:"save", icon:"shield", name:"温存する", desc:"いざという時のために残しておく", tag:"0円",
+     mod:{fatigue:-3}, future:0},
+    {id:"ad", icon:"ad", name:"広告を出す", desc:"チラシとWeb広告で一気に知ってもらう", tag:"5万円", costTag:true,
+     mod:{demand:14, cost:5}, future:0},
+    {id:"equip", icon:"equip", name:"設備・材料に投資", desc:"道具と材料を良くして、商品の質を上げる", tag:"8万円", costTag:true,
+     mod:{quality:14, cost:8}, future:15},
+    {id:"learn", icon:"learn", name:"学びに使う", desc:"セミナーと本で、経営の腕を上げる", tag:"3万円", costTag:true,
+     mod:{quality:5, fatigue:-4, cost:3}, future:12}
+  ];
+
+  var EVENT1 = [
+    {id:"apologize", icon:"heart", name:"すぐ謝って、丁寧に対応する", desc:"時間はかかるけれど、信頼を取り戻す",
+     mod:{satisfaction:9, fatigue:6, cost:1}, future:4},
+    {id:"discount", icon:"tag", name:"割引してお詫びする", desc:"その場は収まるけれど、お金がかかる",
+     mod:{satisfaction:3, cost:3}, future:0},
+    {id:"postpone", icon:"clock", name:"忙しいので後回しにする", desc:"今の仕事を優先する",
+     mod:{satisfaction:-14, demand:-2}, future:-4}
+  ];
+
+  var AI_USES = [
+    {id:"sns", task:"sns", icon:"pen", name:"情報発信の下書き", desc:"投稿文やお知らせ文をAIが下書き", freed:4,
+     mod:{demand:6}, future:0},
+    {id:"reply", task:"service", icon:"mail", name:"問い合わせ返信の下書き", desc:"返信文の下書きで、対応が速くなる", freed:3,
+     mod:{capacity:6, satisfaction:7}, future:0},
+    {id:"admin", task:"admin", icon:"admin", name:"経理・事務の整理", desc:"領収書の整理や集計を手伝ってもらう", freed:4,
+     mod:{adminRelief:5, fatigue:-6, profitBonus:2}, future:0},
+    {id:"salesdoc", task:"sales", icon:"doc", name:"営業資料・提案書づくり", desc:"資料のたたき台をAIが作る", freed:3,
+     mod:{demand:5, quality:3}, future:0},
+    {id:"research", task:"product", icon:"search", name:"調べもの・商品アイデア", desc:"市場調べやアイデア出しの相手に", freed:3,
+     mod:{quality:6}, future:8},
+    {id:"docs", task:"admin", icon:"note", name:"会議メモ・文書作成", desc:"メモの清書や文書の下書き", freed:2,
+     mod:{fatigue:-6, satisfaction:2}, future:0}
+  ];
+
+  var EVENT2 = [
+    {id:"ai-reply", icon:"spark", name:"AIで返信案を作り、全員に即返信", desc:"速い対応で、チャンスを逃さない",
+     mod:{demand:10, satisfaction:6}, future:4},
+    {id:"solo", icon:"clock", name:"いつも通り、一人で順番に返す", desc:"丁寧だけれど、時間がかかる",
+     mod:{demand:4, fatigue:10, satisfaction:-4}, future:0},
+    {id:"stop", icon:"shield", name:"受付を止めて、既存客を優先", desc:"無理をせず、今のお客さんを大切に",
+     mod:{demand:-4, satisfaction:8, fatigue:-5}, future:2}
+  ];
+
+  var CHALLENGES = [
+    {id:"newproduct", group:"手が回らなかったことに、時間を使う", icon:"product", name:"新商品・新メニューの開発", desc:"ずっと試したかった新作に挑戦", tag:"費用4万円", costTag:true,
+     mod:{quality:8, cost:4}, future:22},
+    {id:"newchannel", group:"手が回らなかったことに、時間を使う", icon:"rocket", name:"新しい販路・連携先の開拓", desc:"今まで行けなかった場所へ売りに行く", tag:"費用2万円", costTag:true,
+     mod:{demand:12, capacity:10, cost:2}, future:20},
+    {id:"follow", group:"手が回らなかったことに、時間を使う", icon:"users", name:"既存客へのフォロー", desc:"お礼や近況連絡で、関係を深める",
+     mod:{satisfaction:12, demand:6, capacity:4}, future:10},
+    {id:"premium", group:"手が回らなかったことに、時間を使う", icon:"gem", name:"高単価プランを作る", desc:"価値を伝えて、価格を上げる挑戦",
+     mod:{salesPct:0.12, quality:4}, future:14},
+    {id:"prototype", group:"今まで自分ではできなかったことに挑戦する", icon:"calendar", name:"予約・注文システムを試作する", desc:"プログラミング経験がなくても、AIと一緒に形にできる", tag:"AIで新登場",
+     mod:{capacity:8, satisfaction:6}, future:18},
+    {id:"analysis", group:"今まで自分ではできなかったことに挑戦する", icon:"chart", name:"お客さんの傾向を分析する", desc:"データ分析の経験がなくても、AIと一緒に読み解ける", tag:"AIで新登場",
+     mod:{demand:4, quality:5}, future:15},
+    {id:"learn", group:"自分のために時間を使う", icon:"learn", name:"学び・視察に行く", desc:"先進事例を見て、次の一手を考える", tag:"費用3万円", costTag:true,
+     mod:{quality:5, fatigue:-4, cost:3}, future:18},
+    {id:"rest", group:"自分のために時間を使う", icon:"leaf", name:"休む・家族との時間", desc:"余白を取り戻して、長く続ける力を蓄える",
+     mod:{fatigue:-22, satisfaction:3}, future:6}
+  ];
+
+  var EVENT3 = [
+    {id:"media", icon:"sns", name:"挑戦の話を発信してもらう", desc:"取材を受けて、広く知ってもらう",
+     mod:{demand:8, fatigue:4}, future:8},
+    {id:"regulars", icon:"heart", name:"既存客向けに丁寧に伝える", desc:"まず今のお客さんに喜んでもらう",
+     mod:{satisfaction:8, demand:3}, future:4},
+    {id:"skip", icon:"shield", name:"今は見送って、足元を固める", desc:"無理をせず、体制を整える",
+     mod:{fatigue:-6, satisfaction:3}, future:2}
+  ];
+
+  /* ---------- state ---------- */
+  var state;
+  function resetState(){
+    state = {
+      biz:null,
+      alloc:{sales:8, product:8, service:10, admin:6, sns:8},
+      cash:30, rep:50, future:12,
+      money:null, event1:null, ai:[], event2:null, challenges:[], event3:null,
+      results:{}, freed:0, freedCapped:false
+    };
+  }
+  resetState();
+
+  /* ---------- helpers ---------- */
+  function $(id){return document.getElementById(id);}
+  function clamp(v,lo,hi){return Math.max(lo,Math.min(hi,v));}
+  function fmtMan(v){return String(Math.round(v));}
+  function taskName(t){
+    if(state.biz && state.biz.labels[t.id]) return state.biz.labels[t.id];
+    return t.name;
+  }
+
+  var SCREENS = ["intro","alloc","money","event1","result1","ai","event2","result2","challenge","event3","final"];
+  var ROUND_OF = {intro:0, alloc:1, money:1, event1:1, result1:1, ai:2, event2:2, result2:2, challenge:3, event3:3, final:3};
+  var ROUND_LABEL = ["スタート","第1ラウンド","第2ラウンド","第3ラウンド"];
+
+  function show(name){
+    SCREENS.forEach(function(s){ $("scr-"+s).classList.toggle("active", s===name); });
+    var r = ROUND_OF[name];
+    $("progressLabel").textContent = name==="final" ? "最終結果" : ROUND_LABEL[r];
+    [1,2,3].forEach(function(i){
+      var d = $("dot"+i);
+      d.className = "dot" + (i<r || name==="final" ? " on" : (i===r ? " now" : ""));
+    });
+    $("cashChip").textContent = "資金 " + fmtMan(state.cash) + "万円";
+    window.scrollTo(0,0);
+    var h = document.querySelector("#scr-"+name+" h1, #scr-"+name+" h2");
+    if(h) h.focus({preventScroll:true});
+  }
+
+  function choiceCard(item, opts){
+    opts = opts || {};
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "choice";
+    var tag = item.tag ? '<span class="tag'+(item.costTag?" cost":"")+'">'+item.tag+"</span>" : "";
+    var check = opts.toggle ? '<span class="check" aria-hidden="true"></span>' : "";
+    b.innerHTML = '<span class="ic">'+ICONS[item.icon]+"</span>"+
+      "<span><b>"+item.name+"</b><small>"+item.desc+"</small>"+tag+"</span>"+check;
+    if(opts.toggle) b.setAttribute("aria-pressed","false");
+    return b;
+  }
+
+  /* ---------- simulation ---------- */
+  function simulate(mod){
+    var a = state.alloc, biz = state.biz;
+    var inquiries = biz.base + a.sales*2.6 + a.sns*2.0 + (state.rep-50)*0.25 + mod.demand;
+    var capacity = 18 + a.service*3.4 + a.product*0.8 + mod.capacity;
+    var served = Math.min(inquiries, capacity);
+    var quality = clamp(38 + a.product*2.6 + mod.quality, 15, 98);
+    var sales = served * biz.unit * (0.72 + quality/220) * (1 + mod.salesPct);
+    var overload = Math.max(0, inquiries - capacity);
+    var adminShort = Math.max(0, 6 - a.admin - mod.adminRelief);
+    var overloadPenalty = Math.min(overload, 25);
+    var satisfaction = clamp(42 + a.service*1.9 + a.product*1.1 - overloadPenalty*0.55 - adminShort*2 + mod.satisfaction, 5, 98);
+    var maxAlloc = Math.max(a.sales,a.product,a.service,a.admin,a.sns);
+    var fatigue = clamp(46 + overloadPenalty*0.55 + adminShort*4 + (maxAlloc>=14?5:0) + mod.fatigue, 5, 98);
+    var profit = sales*0.62 - 24 - mod.cost + mod.profitBonus;
+    return {sales:sales, satisfaction:satisfaction, fatigue:fatigue, profit:profit, quality:quality};
+  }
+
+  function runRound(key, mod){
+    var r = simulate(mod);
+    state.cash += r.profit;
+    state.rep = r.satisfaction;
+    r.cash = state.cash;
+    r.future = state.future;
+    state.results[key] = r;
+    return r;
+  }
+
+  function fatigueLabel(f){
+    if(f>=78) return "限界に近い";
+    if(f>=64) return "へとへと";
+    if(f>=50) return "なんとか回る";
+    if(f>=36) return "余裕が出てきた";
+    return "ゆとりがある";
+  }
+  function satLabel(s){
+    if(s>=85) return "大満足";
+    if(s>=72) return "満足";
+    if(s>=58) return "まあまあ";
+    if(s>=42) return "不満がちらほら";
+    return "不満がたまっている";
+  }
+
+  function statHTML(label, value, display, fillClass){
+    return '<div class="stat"><div class="srow"><b>'+label+'</b><span class="sv">'+display+'</span></div>'+
+      '<div class="bar"><i class="'+fillClass+'" style="width:'+clamp(value,0,100)+'%"></i></div></div>';
+  }
+
+  function resultHTML(r, prev){
+    var delta = "";
+    if(prev){
+      var d = Math.round(r.sales - prev.sales);
+      delta = '<div class="delta">第1ラウンド比 '+(d>=0?"+":"")+d+'万円</div>';
+    }
+    var profitRounded = Math.round(r.profit);
+    var profitTxt = (profitRounded>0?"+":(profitRounded<0?"−":"")) + Math.abs(profitRounded) + "万円";
+    return '<div class="bigsales"><div class="cap">今月の売上</div>'+
+      '<div class="val">'+fmtMan(r.sales)+'<small> 万円</small></div>'+delta+'</div>'+
+      '<div class="stats">'+
+      statHTML("お客さんの満足度", r.satisfaction, Math.round(r.satisfaction)+' <small>'+satLabel(r.satisfaction)+'</small>', "fill-teal")+
+      statHTML("あなたの疲れ度", r.fatigue, Math.round(r.fatigue)+' <small>'+fatigueLabel(r.fatigue)+'</small>', r.fatigue>=64?"fill-coral":"fill-amber")+
+      statHTML("未来への種", r.future, Math.round(r.future)+' <small>将来の伸びしろ</small>', "fill-amber")+
+      '</div>'+
+      '<div class="note">今月の収支は <b>'+profitTxt+'</b>。手元資金は <b>'+fmtMan(r.cash)+'万円</b> になりました。</div>';
+  }
+
+  /* ---------- intro / business ---------- */
+  function buildIntro(){
+    var box = $("bizChoices"); box.innerHTML = "";
+    BUSINESSES.forEach(function(biz){
+      var card = choiceCard(biz,{toggle:true});
+      card.addEventListener("click", function(){
+        state.biz = biz;
+        Array.prototype.forEach.call(box.children, function(c){
+          c.classList.remove("selected"); c.setAttribute("aria-pressed","false");
+        });
+        card.classList.add("selected"); card.setAttribute("aria-pressed","true");
+        var btn = $("startBtn");
+        btn.disabled = false;
+        btn.textContent = biz.name + "で開業する";
+      });
+      box.appendChild(card);
+    });
+  }
+  $("startBtn").addEventListener("click", function(){
+    buildAlloc();
+    show("alloc");
+  });
+
+  /* ---------- allocation ---------- */
+  function allocTotal(){
+    var t=0; for(var k in state.alloc) t+=state.alloc[k]; return t;
+  }
+  function buildAlloc(){
+    var presets = $("presets"); presets.innerHTML = "";
+    PRESETS.forEach(function(p){
+      var b = document.createElement("button");
+      b.type="button"; b.className="preset"; b.textContent = p.name;
+      b.addEventListener("click", function(){
+        state.alloc = {sales:p.alloc.sales, product:p.alloc.product, service:p.alloc.service, admin:p.alloc.admin, sns:p.alloc.sns};
+        renderAlloc();
+      });
+      presets.appendChild(b);
+    });
+    var rows = $("allocRows"); rows.innerHTML = "";
+    TASKS.forEach(function(t){
+      var row = document.createElement("div");
+      row.className = "allocrow";
+      row.innerHTML = '<span class="ic">'+ICONS[t.icon]+'</span>'+
+        '<span class="info"><b>'+taskName(t)+'</b><small>'+t.desc+'</small>'+
+        '<span class="allocbar"><i id="bar-'+t.id+'"></i></span></span>'+
+        '<span class="stepper">'+
+          '<button type="button" class="stepbtn" id="minus-'+t.id+'" aria-label="'+taskName(t)+'を2時間減らす">−</button>'+
+          '<span class="hours"><span id="hours-'+t.id+'">0</span><small> 時間</small></span>'+
+          '<button type="button" class="stepbtn" id="plus-'+t.id+'" aria-label="'+taskName(t)+'を2時間増やす">＋</button>'+
+        '</span>';
+      rows.appendChild(row);
+      row.querySelector("#minus-"+t.id).addEventListener("click", function(){
+        if(state.alloc[t.id]>=4){ /* どの仕事も最低2時間 */ state.alloc[t.id]-=2; renderAlloc(); }
+      });
+      row.querySelector("#plus-"+t.id).addEventListener("click", function(){
+        if(allocTotal()<=38 && state.alloc[t.id]<=18){ state.alloc[t.id]+=2; renderAlloc(); }
+      });
+    });
+    renderAlloc();
+  }
+  function renderAlloc(){
+    TASKS.forEach(function(t){
+      $("hours-"+t.id).textContent = state.alloc[t.id];
+      $("bar-"+t.id).style.width = (state.alloc[t.id]/20*100)+"%";
+      $("minus-"+t.id).disabled = state.alloc[t.id]<=2;
+      $("plus-"+t.id).disabled = allocTotal()>=40 || state.alloc[t.id]>=20;
+    });
+    var remain = 40 - allocTotal();
+    $("remainNum").textContent = remain;
+    $("remainLabel").textContent = remain===0 ? "配分できました" : "あと配れる時間";
+    $("remainBox").classList.toggle("done", remain===0);
+    var btn = $("allocNext");
+    btn.disabled = remain!==0;
+    btn.textContent = remain===0 ? "この配分で1か月やってみる" : "あと"+remain+"時間を配ってください";
+  }
+  $("allocNext").addEventListener("click", function(){
+    buildSingleChoice("moneyChoices", MONEY, function(item){
+      state.money = item;
+      state.future = clamp(state.future + item.future, 0, 100);
+      show("event1");
+    });
+    show("money");
+  });
+
+  /* ---------- single-choice screens ---------- */
+  function buildSingleChoice(boxId, items, onPick){
+    var box = $(boxId); box.innerHTML = "";
+    items.forEach(function(item){
+      var card = choiceCard(item);
+      card.addEventListener("click", function(){ onPick(item); });
+      box.appendChild(card);
+    });
+  }
+
+  $("event1Title").innerHTML = ICONS.alert + "お客さんからクレーム！";
+  buildSingleChoice("event1Choices", EVENT1, function(item){
+    state.event1 = item;
+    state.future = clamp(state.future + item.future, 0, 100);
+    var mod = mergeMod(state.money.mod, item.mod);
+    var r = runRound("r1", mod);
+    $("result1Body").innerHTML = resultHTML(r, null);
+    buildNeglect();
+    show("result1");
+  });
+
+  function buildNeglect(){
+    var a = state.alloc, list = [];
+    if(a.sns<=4) list.push("情報発信がほとんどできなかった");
+    if(a.product<=6) list.push("商品の改善が後回しになった");
+    if(a.service<=6) list.push("お客さん対応が遅れがちだった");
+    if(a.admin<=4) list.push("経理・事務が山積みになった");
+    if(a.sales<=6) list.push("新しいお客さんを開拓できなかった");
+    var fillers = ["新しい商品の試作","既存客へのこまめなフォロー","学びや視察の時間","しっかり休む時間"];
+    for(var i=0; list.length<3 && i<fillers.length; i++){
+      if(list.indexOf(fillers[i])<0) list.push(fillers[i]);
+    }
+    $("neglectList").innerHTML = list.slice(0,3).map(function(s){return "<li>"+s+"</li>";}).join("");
+  }
+
+  /* ---------- round 2: AI pick ---------- */
+  function buildToggleChoice(boxId, items, picked, counterId, nextBtnId, nextLabel){
+    var box = $(boxId); box.innerHTML = "";
+    function refresh(){
+      $(counterId).innerHTML = "選んだ数：<b>"+picked.length+" / 2</b>";
+      var btn = $(nextBtnId);
+      btn.disabled = picked.length!==2;
+      btn.textContent = picked.length===2 ? nextLabel : "あと"+(2-picked.length)+"つ選んでください";
+    }
+    var lastGroup = null;
+    items.forEach(function(item){
+      if(item.group && item.group !== lastGroup){
+        lastGroup = item.group;
+        var head = document.createElement("p");
+        head.className = "group-head";
+        head.textContent = item.group;
+        box.appendChild(head);
+      }
+      var card = choiceCard(item,{toggle:true});
+      card.addEventListener("click", function(){
+        var idx = picked.indexOf(item);
+        if(idx>=0){
+          picked.splice(idx,1);
+          card.classList.remove("selected"); card.setAttribute("aria-pressed","false");
+        } else if(picked.length<2){
+          picked.push(item);
+          card.classList.add("selected"); card.setAttribute("aria-pressed","true");
+        }
+        refresh();
+      });
+      box.appendChild(card);
+    });
+    refresh();
+  }
+
+  $("toRound2").addEventListener("click", function(){
+    state.ai = [];
+    buildToggleChoice("aiChoices", AI_USES, state.ai, "aiCounter", "aiNext", "AIと一緒に1か月やってみる");
+    show("ai");
+  });
+
+  $("aiNext").addEventListener("click", function(){
+    /* 削減時間は、その仕事に配分した時間の範囲内に収める */
+    var byTask = {};
+    state.ai.forEach(function(i){ byTask[i.task] = (byTask[i.task]||0) + i.freed; });
+    state.freed = 0; state.freedCapped = false;
+    for(var t in byTask){
+      var allowed = Math.min(byTask[t], state.alloc[t] || 0);
+      if(allowed < byTask[t]) state.freedCapped = true;
+      state.freed += allowed;
+    }
+    state.ai.forEach(function(i){ state.future = clamp(state.future + i.future, 0, 100); });
+    show("event2");
+  });
+
+  $("event2Title").innerHTML = ICONS.bell + "新規の問い合わせが殺到";
+  buildSingleChoice("event2Choices", EVENT2, function(item){
+    state.event2 = item;
+    state.future = clamp(state.future + item.future, 0, 100);
+    var mod = emptyMod();
+    state.ai.forEach(function(i){ mod = mergeMod(mod, i.mod); });
+    mod = mergeMod(mod, item.mod);
+    mod.fatigue -= 5;          /* AIで全体の負担が下がる */
+    mod.quality += state.money.mod.quality || 0; /* 第1ラウンドの設備投資・学びの効果は残る */
+    mod.capacity += 4;         /* 下準備が進み、捌ける量が増える */
+    mod.cost += 0.3;           /* AI利用料 月3,000円 */
+    state.aiMod = mod;
+    var r = runRound("r2", mod);
+    $("result2Body").innerHTML = resultHTML(r, state.results.r1);
+    $("freedNum").textContent = state.freed;
+    $("freedDesc").textContent = "「"+state.ai[0].name+"」と「"+state.ai[1].name+"」を任せた分です。"
+      + (state.freedCapped ? "（その仕事に配分していた時間の範囲で計算しています）" : "");
+    show("result2");
+  });
+
+  /* ---------- round 3: challenge ---------- */
+  $("toRound3").addEventListener("click", function(){
+    state.challenges = [];
+    $("challengeHours").textContent = state.freed;
+    buildToggleChoice("challengeChoices", CHALLENGES, state.challenges, "challengeCounter", "challengeNext", "この挑戦で1か月やってみる");
+    show("challenge");
+  });
+
+  $("challengeNext").addEventListener("click", function(){
+    state.challenges.forEach(function(i){ state.future = clamp(state.future + i.future, 0, 100); });
+    show("event3");
+  });
+
+  $("event3Title").innerHTML = ICONS.star + "地域メディアから取材依頼";
+  buildSingleChoice("event3Choices", EVENT3, function(item){
+    state.event3 = item;
+    state.future = clamp(state.future + item.future, 0, 100);
+    var mod = state.aiMod;
+    state.challenges.forEach(function(i){ mod = mergeMod(mod, i.mod); });
+    mod = mergeMod(mod, item.mod);
+    runRound("r3", mod);
+    buildFinal();
+    show("final");
+  });
+
+  /* ---------- final ---------- */
+  function diagnosis(){
+    var ids = state.challenges.map(function(c){return c.id;});
+    var has = function(id){return ids.indexOf(id)>=0;};
+    if(has("rest") && has("learn")) return {type:"余白を育てる経営者", theme:"rest", icon:"leaf",
+      text:"生まれた時間を、学びと回復に投資しました。長く続ける力が、この先の伸びしろになります。"};
+    if(has("prototype")) return {type:"仕組みづくり経営者", theme:"balance", icon:"spark",
+      text:"生まれた時間を、AIと一緒に新しい仕組みを試作することに使いました。経験がなくても、今までできなかったことができるようになりました。"};
+    if(has("newchannel") || has("premium")) return {type:"攻めの開拓者", theme:"attack", icon:"rocket",
+      text:"生まれた時間を、新しい売上づくりに使いました。AIが「今まで行けなかった場所」への切符になりました。"};
+    if(has("follow")) return {type:"信頼づくり経営者", theme:"trust", icon:"users",
+      text:"生まれた時間を、お客さんとの関係づくりに使いました。満足とリピートが、安定した経営の土台です。"};
+    if(has("newproduct")) return {type:"商品職人経営者", theme:"craft", icon:"product",
+      text:"生まれた時間を、商品の進化に使いました。作りたかったものに手が届くようになったのが一番の変化です。"};
+    if(has("rest")) return {type:"余白を育てる経営者", theme:"rest", icon:"leaf",
+      text:"生まれた時間を、回復に使いました。疲れ切らないことが、ひとり経営を続ける一番の経営資源です。"};
+    return {type:"バランス経営者", theme:"balance", icon:"shield",
+      text:"生まれた時間を、将来への投資に使いました。攻めと守りのバランスが取れた経営です。"};
+  }
+
+  function cmpHTML(label, v1, v3, unit, max, isFatigue, reason){
+    var d = Math.round(v3) - Math.round(v1);
+    var good = isFatigue ? d<0 : d>0;
+    var chip = d===0 ? "" : '<span class="chip '+(good?"up":"down")+'">'+(d>0?"+":"")+d+unit+"</span>";
+    return '<div class="cmp"><div class="crow"><b>'+label+'</b>'+
+      '<span class="vals">'+fmtMan(v1)+unit+'<span class="arrow">→</span><span class="to">'+fmtMan(v3)+unit+"</span>"+chip+"</span></div>"+
+      '<div class="cmpbars">'+
+      '<div class="cmpbar"><span class="lab">第1</span><span class="bar"><i style="width:'+clamp(v1/max*100,0,100)+'%"></i></span></div>'+
+      '<div class="cmpbar r3'+(isFatigue?" fatigue":"")+'"><span class="lab">第3</span><span class="bar"><i style="width:'+clamp(v3/max*100,0,100)+'%"></i></span></div>'+
+      "</div>"+(reason ? '<div class="reason">'+reason+"</div>" : "")+"</div>";
+  }
+
+  /* 数値が変わった理由を、プレイヤーの選択と結びつけて一言で示す */
+  var CHALLENGE_PHRASE = {
+    newproduct:"新商品・新メニューの開発に時間を使ったので",
+    newchannel:"新しい販路の開拓に時間を使ったので",
+    follow:"既存客へのフォローに時間を使ったので",
+    premium:"高単価プランを作ることに時間を使ったので",
+    prototype:"予約・注文システムの試作に時間を使ったので",
+    analysis:"お客さんの傾向の分析に時間を使ったので",
+    learn:"学び・視察に時間を使ったので",
+    rest:"休むことに時間を使ったので"
+  };
+  var AI_PHRASE = {
+    sns:"情報発信の下書きをAIに任せたので",
+    reply:"問い合わせ返信の下書きをAIに任せたので",
+    admin:"経理・事務の整理をAIに任せたので",
+    salesdoc:"営業資料・提案書づくりをAIに任せたので",
+    research:"調べもの・商品アイデア出しをAIに任せたので",
+    docs:"会議メモ・文書作成をAIに任せたので"
+  };
+  function challengePhrase(ids){
+    for(var i=0;i<ids.length;i++){
+      for(var j=0;j<state.challenges.length;j++){
+        if(state.challenges[j].id===ids[i]) return CHALLENGE_PHRASE[ids[i]];
+      }
+    }
+    return null;
+  }
+  function aiPhrase(ids){
+    for(var i=0;i<ids.length;i++){
+      for(var j=0;j<state.ai.length;j++){
+        if(state.ai[j].id===ids[i]) return AI_PHRASE[ids[i]];
+      }
+    }
+    return null;
+  }
+  function salesReason(d){
+    if(d>0){
+      var p = challengePhrase(["newchannel","premium","analysis","follow","newproduct","prototype"]) ||
+              aiPhrase(["sns","salesdoc","reply","research"]) ||
+              (state.event3.id==="media" ? "取材を受けて広く知ってもらったので" : null) ||
+              (state.event2.id==="ai-reply" ? "AIで返信案を作って全員に即返信したので" : null) ||
+              "AIに仕事を任せて、対応できる量がふえたので";
+      return p+"、売上がふえた。";
+    }
+    if(d<0){
+      if(state.event2.id==="stop") return "受付を止めて既存客を優先したので、売上はへった。";
+      var q = challengePhrase(["rest","learn"]);
+      return q ? q+"、売上はへった。" : "新しい挑戦に時間を使った分、すぐ売上にはつながらず、売上はへった。";
+    }
+    var r = challengePhrase(["rest","learn","newproduct"]);
+    return r ? r+"、売上はほぼ変わらなかった。" : "AIで生まれた時間を挑戦に使ったので、売上はほぼ変わらなかった。";
+  }
+  function satisfactionReason(d){
+    if(d>0){
+      var p = challengePhrase(["follow","prototype"]) || aiPhrase(["reply"]) ||
+              (state.event3.id==="regulars" ? "既存客向けに丁寧に伝えたので" : null) ||
+              (state.event2.id==="stop" ? "受付を止めて既存客を優先したので" : null) ||
+              (state.event2.id==="ai-reply" ? "AIで返信案を作って全員に即返信したので" : null) ||
+              challengePhrase(["rest","newproduct","premium"]) || aiPhrase(["docs"]) ||
+              "AIに仕事を任せて、対応に余裕ができたので";
+      return p+"、満足度が上がった。";
+    }
+    if(d<0){
+      if(state.event2.id==="solo") return "一人で順番に返信することにこだわったので、満足度が下がった。";
+      if(challengePhrase(["newchannel"])) return "新しい販路の開拓で問い合わせがふえ、対応が追いつかなかったので、満足度が下がった。";
+      return "新しい挑戦で忙しくなり、対応の余裕が減ったので、満足度が下がった。";
+    }
+    return "AIで生まれた時間を挑戦に使ったので、満足度はほぼ変わらなかった。";
+  }
+  function fatigueReason(d){
+    if(d<0){
+      var p = challengePhrase(["rest"]) || aiPhrase(["admin","docs"]) ||
+              challengePhrase(["learn"]) ||
+              (state.event3.id==="skip" ? "取材を見送って足元を固めたので" : null) ||
+              (state.event2.id==="stop" ? "受付を止めて既存客を優先したので" : null) ||
+              "AIに仕事を任せたので";
+      return p+"、疲れ度が下がった。";
+    }
+    if(d>0){
+      if(state.event2.id==="solo") return "一人で順番に返信することにこだわったので、疲れ度が上がった。";
+      if(state.event3.id==="media") return "取材を受けて発信まで引き受けたので、疲れ度が上がった。";
+      var q = challengePhrase(state.challenges.map(function(c){return c.id;}));
+      return q ? q+"、疲れ度が上がった。" : "挑戦をふやしたので、疲れ度が上がった。";
+    }
+    return "AIで生まれた時間を挑戦に使ったので、疲れ度はほぼ変わらなかった。";
+  }
+
+  function metricTile(label, v1, v3, unit, max, isFatigue, fillClass){
+    var d = Math.round(v3) - Math.round(v1);
+    var good = isFatigue ? d<0 : d>0;
+    var cls = d===0 ? "flat" : (good ? "good" : "bad");
+    var arrow = d>0 ? "▲ +" : (d<0 ? "▼ −" : "→ ±");
+    var deltaTxt = d===0 ? "第1とほぼ同じ" : "第1から "+arrow+Math.abs(d)+unit;
+    return '<div class="metric"><div class="mlabel">'+label+'</div>'+
+      '<div class="mval">'+fmtMan(v3)+(unit?'<small> '+unit+'</small>':"")+'</div>'+
+      '<div class="mdelta '+cls+'">'+deltaTxt+'</div>'+
+      '<div class="bar"><i class="'+fillClass+'" style="width:'+clamp(v3/max*100,0,100)+'%"></i></div></div>';
+  }
+
+  function highlightText(r1, r3){
+    var cands = [
+      {label:"売上", gain:Math.round(r3.sales)-Math.round(r1.sales), txt:"売上 +"+(Math.round(r3.sales)-Math.round(r1.sales))+"万円"},
+      {label:"満足度", gain:Math.round(r3.satisfaction)-Math.round(r1.satisfaction), txt:"満足度 +"+(Math.round(r3.satisfaction)-Math.round(r1.satisfaction))},
+      {label:"疲れ度", gain:Math.round(r1.fatigue)-Math.round(r3.fatigue), txt:"疲れ度 −"+(Math.round(r1.fatigue)-Math.round(r3.fatigue))},
+      {label:"未来への種", gain:Math.round(r3.future)-Math.round(r1.future), txt:"未来への種 +"+(Math.round(r3.future)-Math.round(r1.future))}
+    ];
+    cands.sort(function(a,b){return b.gain-a.gain;});
+    if(cands[0].gain<=2) return "数字は大きく動かず、足元を固めたタイプです。";
+    return "一番の変化は「"+cands[0].txt+"」";
+  }
+
+  function buildFinal(){
+    var r1 = state.results.r1, r3 = state.results.r3;
+    var diag = diagnosis();
+    $("diagText").textContent = diag.text;
+    var card = $("shareCard");
+    card.className = "card share-card theme-" + diag.theme;
+    card.innerHTML =
+      '<div class="share-head">'+
+        '<span class="roundtag">最終結果｜見せ合いカード</span>'+
+        '<div class="type-icon">'+ICONS[diag.icon]+'</div>'+
+        '<div class="cap">あなたの経営タイプ</div>'+
+        '<h2 class="type" tabindex="-1">'+diag.type+'</h2>'+
+        '<span class="biz-pill">'+state.biz.name+'</span>'+
+      '</div>'+
+      '<div class="share-body">'+
+        '<p class="pick-label">AIに任せたこと</p>'+
+        '<div class="pick-row">'+state.ai.map(function(i){
+          return '<span class="pick-chip">'+i.name+'</span>';}).join("")+'</div>'+
+        '<div class="freed-line">AIで生まれた時間<br><span class="big">週 '+state.freed+'<small> 時間</small></span></div>'+
+        '<div class="freed-arrow">▼ その時間を、何に使ったか ▼</div>'+
+        '<div class="pick-row">'+state.challenges.map(function(c){
+          return '<span class="pick-chip challenge">'+c.name+'</span>';}).join("")+'</div>'+
+        '<div class="metric-grid">'+
+          metricTile("今月の売上", r1.sales, r3.sales, "万円", 100, false, "fill-teal")+
+          metricTile("お客さんの満足度", r1.satisfaction, r3.satisfaction, "", 100, false, "fill-teal")+
+          metricTile("あなたの疲れ度", r1.fatigue, r3.fatigue, "", 100, true, r3.fatigue>=64?"fill-coral":"fill-amber")+
+          metricTile("未来への種", r1.future, r3.future, "", 100, false, "fill-amber")+
+        '</div>'+
+        '<div class="highlight"><small>あなたの特徴</small>'+highlightText(r1,r3)+'</div>'+
+      '</div>';
+    $("compareBody").innerHTML =
+      cmpHTML("今月の売上", r1.sales, r3.sales, "万円", 100, false,
+        salesReason(Math.round(r3.sales)-Math.round(r1.sales))) +
+      cmpHTML("お客さんの満足度", r1.satisfaction, r3.satisfaction, "", 100, false,
+        satisfactionReason(Math.round(r3.satisfaction)-Math.round(r1.satisfaction))) +
+      cmpHTML("あなたの疲れ度", r1.fatigue, r3.fatigue, "", 100, true,
+        fatigueReason(Math.round(r3.fatigue)-Math.round(r1.fatigue))) +
+      cmpHTML("未来への種", r1.future, r3.future, "", 100, false);
+    $("finalNote").innerHTML =
+      "手元資金は <b>"+fmtMan(state.cash)+"万円</b> です。<br>"+
+      "<b>AIという経営資源を加えることで、今の自分にできることが広がりました。</b>";
+    $("copiedMsg").textContent = "";
+  }
+
+  $("copyBtn").addEventListener("click", function(){
+    var r1 = state.results.r1, r3 = state.results.r3;
+    function dTxt(v1,v3,unit){
+      var d = Math.round(v3)-Math.round(v1);
+      return fmtMan(v1)+unit+" → "+fmtMan(v3)+unit+"（"+(d>0?"+":(d<0?"−":"±"))+Math.abs(d)+unit+"）";
+    }
+    var text = "【ひとり社長経営ゲーム】見せ合いカード\n"+
+      "タイプ："+diagnosis().type+"（"+state.biz.name+"）\n"+
+      "AIに任せたこと：「"+state.ai[0].name+"」「"+state.ai[1].name+"」\n"+
+      "生まれた時間：週"+state.freed+"時間 → 「"+state.challenges[0].name+"」「"+state.challenges[1].name+"」\n"+
+      "売上："+dTxt(r1.sales,r3.sales,"万円")+"\n"+
+      "満足度："+dTxt(r1.satisfaction,r3.satisfaction,"")+"\n"+
+      "疲れ度："+dTxt(r1.fatigue,r3.fatigue,"")+"\n"+
+      "未来への種："+dTxt(r1.future,r3.future,"")+"\n"+
+      "一番の変化："+highlightText(r1,r3);
+    function done(){ $("copiedMsg").textContent = "コピーしました。隣の人と見せ合ってみてください。"; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position="fixed"; ta.style.opacity="0";
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ $("copiedMsg").textContent = "コピーできませんでした。画面を見せ合ってください。"; }
+      document.body.removeChild(ta);
+    }
+  });
+
+  $("restartBtn").addEventListener("click", function(){
+    resetState();
+    buildIntro();
+    var btn = $("startBtn");
+    btn.disabled = true; btn.textContent = "お店を選んでください";
+    show("intro");
+  });
+
+  buildIntro();
+  show("intro");
+})();
+</script>
+</body>
+</html>
