@@ -78,6 +78,7 @@ dd{white-space:nowrap}
 .faq summary{margin:0;font-size:15px;color:var(--ink)}
 .faq p{padding:8px 0 4px 1.2em;font-size:14px}
 
+.ask{display:flex;flex-wrap:wrap;gap:0 28px}
 .end{text-align:center;background:var(--bg);padding:70px 0}
 .end h2{font-size:25px;margin-bottom:14px}
 .end h2:before{display:none}
