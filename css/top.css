@@ -79,6 +79,8 @@ dd{white-space:nowrap}
 .faq p{padding:8px 0 4px 1.2em;font-size:14px}
 
 .ask{display:flex;flex-wrap:wrap;gap:0 28px}
+.ask-text{border-left:2px solid var(--line);padding-left:1em;margin-top:12px;font-size:14px}
+.copied{font-size:13px;color:var(--sub);margin-left:14px}
 .end{text-align:center;background:var(--bg);padding:70px 0}
 .end h2{font-size:25px;margin-bottom:14px}
 .end h2:before{display:none}

@@ -15,6 +15,17 @@
     if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); }
   });
 
+  $('ask-copy').addEventListener('click', async () => {
+    const el = $('ask-text');
+    try {
+      await navigator.clipboard.writeText(el.textContent.trim());
+      $('ask-copied').textContent = 'コピーしました';
+    } catch {
+      getSelection().selectAllChildren(el);
+      $('ask-copied').textContent = '文を選択しました。長押しなどでコピーしてください';
+    }
+  });
+
   const rows = [...$('works-list').children].map(el => ({
     el,
     top: 'top' in el.dataset,
