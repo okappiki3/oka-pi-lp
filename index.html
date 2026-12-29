@@ -11,15 +11,10 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap"
-        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@500;600;700&display=swap" rel="stylesheet">
 
-    <!-- CSS -->
-    <link rel="stylesheet" href="css/style.css?v=1.9">
-
-    <!-- FontAwesome (Icons) -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- CSS（トップページ専用） -->
+    <link rel="stylesheet" href="css/top.css?v=1.2">
 
     <!-- Canonical -->
     <link rel="canonical" href="https://oka-pi.com/" />
@@ -199,77 +194,171 @@
 
 <body>
 
-    <!-- Navigation -->
-    <header class="header">
-        <div class="container header-container">
-            <a href="#" class="logo">
-                <img src="images/logo-okapi-partners.png" alt="Oka-pi Partners Logo" class="logo-img" width="1075" height="650">
-            </a>
-            <nav class="nav">
-                <ul class="nav-list">
-                    <li><a href="#service" class="nav-link">サービス</a></li>
-                    <li><a href="/service/" class="nav-link">メニュー・料金</a></li>
-                    <li><a href="#works" class="nav-link">実績・事例</a></li>
-                    <li><a href="/seminar/" class="nav-link">セミナー・研修</a></li>
-                    <li><a href="#insights" class="nav-link">実務ノート</a></li>
-                    <li><a href="#about" class="nav-link">プロフィール</a></li>
-                    <li><a href="#faq" class="nav-link">よくあるご質問</a></li>
-                    <li><a href="#contact" class="nav-link">お問い合わせ</a></li>
-                </ul>
-                <a href="https://forms.gle/NRzEEgxwAYDsYU4H9" target="_blank" rel="noopener noreferrer"
-                    onclick="gtag('event', 'click_contact_form', {'event_category': 'cta', 'event_label': 'header'});"
-                    class="btn btn-primary nav-cta">30分無料相談</a>
+    <header>
+        <div class="w">
+            <a class="logo" href="/"><img src="images/logo-okapi-mark.png" alt="" width="144" height="300">オカピー・パートナーズ</a>
+            <nav id="nav" aria-label="メインメニュー">
+                <a href="#about">プロフィール</a>
+                <a href="#works">実績</a>
+                <a href="#service">サービス・料金</a>
+                <a href="/seminar/">セミナー・研修</a>
+                <a href="/insights/">実務ノート</a>
+                <a href="#contact">お問い合わせ</a>
+                <a href="https://forms.gle/NRzEEgxwAYDsYU4H9" class="consult" target="_blank" rel="noopener noreferrer" onclick="gtag('event', 'click_contact_form', {'event_category': 'cta', 'event_label': 'header'});">30分無料相談</a>
             </nav>
-            <button class="mobile-menu-btn" aria-label="メニューを開く">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
+            <button type="button" class="menu" aria-controls="nav" aria-expanded="false">メニュー ＋</button>
         </div>
     </header>
 
     <main>
-        <!-- ① ファーストビュー -->
-        <section id="hero" class="hero section">
-            <!-- Particles canvas will be inserted here by JS -->
-            <div id="particles-js" class="particles-container"></div>
-
-            <div class="container hero-container relative">
-                <div class="hero-content">
-                    <p class="top-eyebrow fade-up">
-                        <i class="fa-solid fa-location-dot" style="margin-right: 4px;"></i> <span class="nowrap">滋賀・守山の中小企業診断士</span> ｜ <span class="nowrap">オカピー・パートナーズ</span>
-                    </p>
+        <!-- ① キャッチと写真 -->
+        <div class="hero">
+            <div class="w">
+                <div>
+                    <p class="tag">経営<span>×</span>技術<span>×</span>マーケティング</p>
                     <!-- CATCH: h1（2026-12-24 決定。名刺と同文）。差し替え時は JSON-LD slogan・meta description（og/twitter 含む）・llms-full.txt 冒頭も同時に直す -->
-                    <h1 class="hero-title top-hero-title fade-up delay-1">
-                        <span class="nowrap">今ある力を活かし、</span><span class="nowrap">ともに利益につなぐ。</span>
-                    </h1>
+                    <h1><span>今ある力を活かし、</span><br><span>ともに利益につなぐ。</span></h1>
                     <!-- /CATCH -->
-                    <p class="hero-text fade-up delay-1">
-                        新商品企画、営業・販路開拓、価格・利益改善、生成AI・DX活用を支援します。
-                    </p>
-                    <div class="hero-actions fade-up delay-2">
-                        <a href="#service" class="btn btn-primary btn-lg">経営支援について</a>
-                        <a href="/seminar/" class="btn btn-outline btn-lg">セミナー・研修について</a>
+                </div>
+                <figure>
+                    <img src="images/oka-minoru-jacket.webp" alt="岡 実" width="1362" height="2048" fetchpriority="high">
+                    <figcaption>中小企業診断士　<span class="name">岡 実</span><small><span class="nb">オカピー・パートナーズ代表</span> ｜ <span class="nb">滋賀・守山</span></small></figcaption>
+                </figure>
+            </div>
+        </div>
+
+        <!-- ② プロフィール -->
+        <section id="about">
+            <div class="w side">
+                <h2>プロフィール</h2>
+                <div>
+                    <p class="lead"><span>技術の現場から、</span><span>商品を選ぶお客様のもとへ。</span></p>
+                    <p>オムロンで34年間、工場の自動化に関わる技術開発、営業支援、商品企画、BtoBマーケティングに携わりました。うち14年はプロダクトマネージャーとして、技術の強みをお客様に選んでいただける商品にする仕事をしてきました。</p>
+                    <details>
+                        <summary>資格・登録・執筆</summary>
+                        <p class="sub">資格・登録：中小企業診断士／認定経営革新等支援機関／国家資格キャリアコンサルタント／滋賀県産業支援プラザ 登録専門家 ほか</p>
+                        <p class="sub">執筆：MONOist連載／守山商工会議所 会報誌「あすのたね」特集「生成AI、使ってみよう！」ほか</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- ③ いまの重点テーマ（テーマが変わったら、この区画の中身を差し替える） -->
+        <section class="focus">
+            <div class="w side">
+                <h2>いまの重点テーマ</h2>
+                <div>
+                    <p class="lead"><span>生成AIで、</span><span>今できることを広げる。</span></p>
+                    <p>日報の作成や商談の提案資料づくりなど、実際の仕事を持ち寄り、経営者ご自身で生成AIを使ってみる2時間です。商工会議所や団体向けには、会員・職員の仕事に合わせた研修も行っています。</p>
+                    <a class="more" href="/insights/ec-nippo-jisaku-2026/">小売業の事例　日報の自動化から、社長自作のシフト管理へ</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ④ 支援実績・登壇実績 -->
+        <section id="works">
+            <div class="w">
+                <div class="side">
+                    <div>
+                        <h2>支援実績</h2>
+                        <p class="sub">強みの言語化から新サービスの企画、販路開拓、収益改善まで。2026年は19件の支援を担当（進行中を含む）。一覧は支援内容ごとに掲載しているため、件数は案件数と異なります。</p>
+                    </div>
+                    <div>
+                        <div id="filters" class="filters" role="search" aria-label="支援実績の検索" hidden>
+                            <input id="query" type="search" placeholder="キーワード検索" aria-label="キーワード検索" autocomplete="off">
+                            <select id="topic" aria-label="支援テーマ"><option value="">全テーマ</option></select>
+                            <select id="sector" aria-label="業種"><option value="">全業種</option></select>
+                            <button type="button" id="clear">条件をクリア</button>
+                            <button type="button" id="close">一覧を閉じる −</button>
+                            <output id="count" aria-live="polite"></output>
+                        </div>
+                        <!-- 1行＝1つの支援内容。data-topic＝支援テーマ、data-top＝最初に見せる代表分。それ以外は hidden を付ける。会社名は書かない -->
+                        <ul class="list" id="works-list">
+                        <li data-topic="生成AI・データ" data-top><span class="k">小売業</span><span class="v">生成AIを活用したECサイトの日報作成の自動化</span><a class="go" href="/insights/ec-nippo-jisaku-2026/" aria-label="支援事例：生成AIを活用したECサイトの日報作成の自動化">支援事例</a></li>
+                        <li data-topic="収益・価格" data-top><span class="k">金属加工業</span><span class="v">顧客別・加工別の採算の見える化</span><a class="go" href="/service/#kakaku-tenka-case" aria-label="支援事例：顧客別・加工別の採算の見える化">支援事例</a></li>
+                        <li data-topic="商品・サービスづくり" data-top><span class="k">事務機器販売業</span><span class="v">新サービスのコンセプト策定</span></li>
+                        <li data-topic="強みの言語化" data-top><span class="k">産業機械メーカー</span><span class="v">自社の強みを表すキーメッセージの策定</span></li>
+                        <li data-topic="集客・固定客化" data-top><span class="k">衣料品販売業</span><span class="v">LINE公式アカウントの構築と友だち紹介の仕組みづくり</span></li>
+                        <li data-topic="強みの言語化" data-top><span class="k">設備販売業</span><span class="v">相見積もりの場面で選ばれる理由の整理</span><a class="go" href="/insights/kakaku-tenka-erabareru-riyuu/" aria-label="実務ノート：相見積もりの場面で選ばれる理由の整理">実務ノート</a></li>
+                        <li data-topic="経営診断・計画" data-top><span class="k">制御盤製造業</span><span class="v">経営診断と経営改善計画の策定</span></li>
+                        <li data-topic="販路開拓・営業" data-top><span class="k">木材販売業</span><span class="v">新商品の販路開拓と、地域材の魅力の伝え方の助言</span></li>
+                        <li data-topic="強みの言語化" hidden><span class="k">事務機器販売業</span><span class="v">顧客に頼られた事例から、自社の強みを言語化</span></li>
+                        <li data-topic="商品・サービスづくり" hidden><span class="k">事務機器販売業</span><span class="v">新サービスの対象顧客の明確化</span></li>
+                        <li data-topic="商品・サービスづくり" hidden><span class="k">ITシステム開発業</span><span class="v">AIを使った新規事業の進め方の助言</span></li>
+                        <li data-topic="販路開拓・営業" hidden><span class="k">産業機械メーカー</span><span class="v">守秘義務に配慮した事例公開の型づくり</span></li>
+                        <li data-topic="販路開拓・営業" hidden><span class="k">産業機械メーカー</span><span class="v">商社・顧客に対応力を伝える営業資料の構成検討</span></li>
+                        <li data-topic="販路開拓・営業" hidden><span class="k">設備販売業</span><span class="v">営業用チラシの原稿づくり</span><a class="go" href="/insights/kakaku-tenka-erabareru-riyuu/" aria-label="実務ノート：営業用チラシの原稿づくり">実務ノート</a></li>
+                        <li data-topic="集客・固定客化" hidden><span class="k">小売業</span><span class="v">LINE公式アカウントの配信設計</span></li>
+                        <li data-topic="集客・固定客化" hidden><span class="k">小売業</span><span class="v">LINE広告で増えた友だちの属性分析</span></li>
+                        <li data-topic="集客・固定客化" hidden><span class="k">小売業</span><span class="v">Googleマップでの集客改善</span></li>
+                        <li data-topic="集客・固定客化" hidden><span class="k">箱製造業</span><span class="v">BtoB企業のLINE公式アカウント構築</span></li>
+                        <li data-topic="集客・固定客化" hidden><span class="k">箱製造業</span><span class="v">Googleマップでの集客改善</span></li>
+                        <li data-topic="集客・固定客化" hidden><span class="k">衣料品販売業</span><span class="v">Googleマップでの集客改善</span></li>
+                        <li data-topic="集客・固定客化" hidden><span class="k">飲食・体験サービス業</span><span class="v">複数店舗を1つの入口で案内するLINE公式の設計</span></li>
+                        <li data-topic="集客・固定客化" hidden><span class="k">飲食・体験サービス業</span><span class="v">LINEを使ったイベント受付とクーポンの設計</span></li>
+                        <li data-topic="集客・固定客化" hidden><span class="k">住宅リフォーム業</span><span class="v">Googleマップを使った新規顧客の獲得の助言</span></li>
+                        <li data-topic="収益・価格" hidden><span class="k">産業機械メーカー</span><span class="v">顧客別の収益分析と、伸ばす仕事の検討</span></li>
+                        <li data-topic="収益・価格" hidden><span class="k">金属加工業</span><span class="v">価格改定に向けた根拠づくりと交渉準備</span><a class="go" href="/service/#kakaku-tenka-case" aria-label="支援事例：価格改定に向けた根拠づくりと交渉準備">支援事例</a></li>
+                        <li data-topic="収益・価格" hidden><span class="k">食品製造業</span><span class="v">商品別・販路別の採算の見える化</span></li>
+                        <li data-topic="生成AI・データ" hidden><span class="k">金属加工業</span><span class="v">生成AIを使った自社の強みを伝えるチラシづくり</span><a class="go" href="/service/#kakaku-tenka-case" aria-label="支援事例：生成AIを使った自社の強みを伝えるチラシづくり">支援事例</a></li>
+                        <li data-topic="業務効率化・人材" hidden><span class="k">飲食・体験サービス業</span><span class="v">LINEでの予約受付の仕組みづくり</span></li>
+                        <li data-topic="業務効率化・人材" hidden><span class="k">事務機器販売業</span><span class="v">デジタルマーケティングを題材にした中核人材の育成</span></li>
+                        <li data-topic="経営診断・計画" hidden><span class="k">装置設計業</span><span class="v">受注構成の見直しと成長戦略の助言</span></li>
+                        <li data-topic="経営診断・計画" hidden><span class="k">創業予定者・小規模事業者</span><span class="v">創業計画・事業計画づくりの個別相談</span><a class="go" href="/insights/ritto-ai-jigyoukeikaku-2026/" aria-label="実務ノート：創業計画・事業計画づくりの個別相談">実務ノート</a></li>
+                        <li data-topic="経営診断・計画" hidden><span class="k">設備販売業</span><span class="v">補助金申請に向けた事業計画のブラッシュアップ</span></li>
+                        </ul>
+                        <noscript><style>#works-list li[hidden]{display:grid!important}#more{display:none}</style></noscript>
+                        <button type="button" class="more" id="more" aria-expanded="false" aria-controls="works-list">支援内容をすべて見る・検索（32件）＋</button>
+                    </div>
+                </div>
+                <div class="side rule">
+                    <div>
+                        <h2>登壇実績</h2>
+                        <p class="sub">商工会議所、業界団体、診断士協会などで、通算60回以上（前職を含む）。</p>
+                    </div>
+                    <div>
+                        <ul class="list">
+                        <li><span class="k">2026年12月</span><span class="v">生成AI時代のあんしんセキュリティ入門講座<small>八日市商工会議所</small></span></li>
+                        <li><span class="k">2026年11月</span><span class="v">AI×事業計画策定セミナー<small>栗東市商工会</small></span></li>
+                        <li><span class="k">2026年10月</span><span class="v">中小製造業の「AIに使えるデータ」<small>日刊工業新聞社</small></span></li>
+                        <li><span class="k">2026年9月</span><span class="v">価格転嫁サポートセミナー（BtoB編）<small>守山商工会議所</small></span></li>
+                        </ul>
+                        <a class="more" href="/seminar/">登壇実績をすべて見る</a>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- ② 2つの入口 -->
-        <section class="section">
-            <div class="container">
-                <div class="top-entry-grid">
-                    <div class="top-card top-entry-card fade-up delay-1">
-                        <h2 class="top-entry-title">経営者・事業責任者の方へ</h2>
-                        <p>強みの言語化、新商品・新サービス企画、販路開拓、価格の見直し、生成AI・DXの実務活用まで、経営者と一緒に考え、実行まで伴走します。製造業・BtoBを得意としながら、地域のさまざまな業種に対応しています。</p>
-                        <a href="/service/" class="top-more">サービスメニュー・料金を見る →</a>
-                    </div>
-                    <div class="top-card top-entry-card fade-up delay-2">
-                        <h2 class="top-entry-title">商工会議所・支援機関・企業・団体の方へ</h2>
-                        <p>商工会議所・支援機関から、会員向けセミナーに加え、職員の皆さま向けの研修もお任せいただいています。生成AI活用、情報セキュリティ、価格転嫁、プレスリリース作成など、対象者の仕事に合わせた実践型セミナー・研修を企画段階から承ります。（前職含む通算60回以上）</p>
-                        <a href="/seminar/" class="top-more">セミナー・研修の詳細を見る →</a>
-                    </div>
-                </div>
+        <!-- ⑤ サービス・料金（料金の正本は /service/#pricing。変えるときは同時に直す） -->
+        <section id="service">
+            <span id="services" class="anchor" aria-hidden="true"></span><!-- 旧アンカー /#services 互換（他ページのナビが参照） -->
+            <div class="w">
+                <div class="side rule">
+                    <h2>サービス・料金</h2>
+                    <div>
+                        <div class="c">
+                            <h3>経営者・事業責任者の方へ</h3>
+                            <p>強みの言語化、新商品・新サービス企画、販路開拓、価格の見直し、生成AI・DXの実務活用まで、一緒に考え、実行まで伴走します。地域のさまざまな業種に対応しています。</p>
+                            <dl>
+                                <div><dt><span>生成AIハンズオン支援</span><span>（2時間）</span></dt><dd>33,000円〜</dd></div>
+                                <div><dt><span>選ばれる理由</span> <span>2時間ミニ診断</span></dt><dd>55,000円</dd></div>
+                                <div><dt><span>選ばれる理由づくり</span><span>実践パック（3回）</span></dt><dd>220,000円〜</dd></div>
+                                <div><dt>月次「社外参謀」プラン</dt><dd>月55,000円〜</dd></div>
+                            </dl>
+                            <p class="sub">すべて税込</p>
+                            <a class="more" href="/service/">サービスの詳細を見る</a>
+                        </div>
+                        <div class="c">
+                            <h3>商工会議所・支援機関・団体の方へ</h3>
+                            <p>商工会議所・支援機関から、会員向けセミナーに加え、職員の皆さま向けの研修もお任せいただいています。企画の段階からご相談いただけます。</p>
+                            <dl>
+                                <div><dt>生成AIの活用</dt></div>
+                                <div><dt>情報セキュリティ</dt></div>
+                                <div><dt>価格転嫁・価格改定</dt></div>
+                                <div><dt>プレスリリース作成</dt></div>
+                            </dl>
+                            <a class="more" href="/seminar/">セミナー・研修の詳細を見る</a>
+                        </div>
                 <!-- アンケート案内2027-01 ここから（2027年1月17日の締切後に「ここまで」まで丸ごと削除。設置場所：トップページと /seminar/ の2か所） -->
                 <style>
                 .survey-band { background: #e6f0f5; color: #334155; font-size: 14px; line-height: 1.7; margin-top: 24px; padding: 12px 20px; border-radius: 8px; }
@@ -291,214 +380,106 @@
                 </div>
                 </aside>
                 <!-- アンケート案内2027-01 ここまで -->
-            </div>
-        </section>
-
-        <!-- ③ 相談テーマ -->
-        <section id="service" class="section section-bg-primary">
-            <span id="services" class="top-legacy-anchor" aria-hidden="true"></span><!-- 旧アンカー /#services 互換（他ページのナビが参照） -->
-            <div class="container">
-                <div class="section-header fade-up">
-                    <h2 class="section-title">こんなご相談をお受けしています。</h2>
-                </div>
-                <div class="top-theme-grid">
-                    <div class="top-card top-theme-card fade-up delay-1">
-                        <span class="top-theme-num">01</span>
-                        <h3 class="top-theme-title">自社の強みを生かしたい</h3>
-                        <p class="top-theme-desc">選ばれる理由の言語化、新商品・新サービスの企画</p>
-                    </div>
-                    <div class="top-card top-theme-card fade-up delay-2">
-                        <span class="top-theme-num">02</span>
-                        <h3 class="top-theme-title">新しいお客様を増やしたい</h3>
-                        <p class="top-theme-desc">営業資料、販路開拓、Web・LINE・Googleマップ活用</p>
-                    </div>
-                    <div class="top-card top-theme-card fade-up delay-3">
-                        <span class="top-theme-num">03</span>
-                        <h3 class="top-theme-title">売上はあるのに利益が残らない</h3>
-                        <p class="top-theme-desc">商品別・顧客別の収益分析、価格の見直し、価格転嫁</p>
-                    </div>
-                    <div class="top-card top-theme-card fade-up delay-4">
-                        <span class="top-theme-num">04</span>
-                        <h3 class="top-theme-title">生成AIを仕事に生かしたい</h3>
-                        <p class="top-theme-desc">業務への導入、データ分析、業務効率化、安全な活用</p>
-                    </div>
-                </div>
-                <div class="text-center fade-up" style="margin-top: var(--space-8);">
-                    <a href="/service/" class="btn btn-outline">サービスメニューの詳細を見る →</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ④ 支援事例 -->
-        <section id="works" class="section">
-            <div class="container">
-                <div class="section-header fade-up">
-                    <h2 class="section-title">支援事例</h2>
-                </div>
-                <ul class="top-case-list fade-up">
-                    <li><span class="top-case-label">つくる</span><span class="top-case-text">県内 産業機械メーカーさま｜強みの言語化と、発信の軸づくり</span></li>
-                    <li><span class="top-case-label">伝える</span><span class="top-case-text">県内の事業者さま（複数社）｜LINE公式とGoogleビジネスプロフィールで、お客さまに届く発信づくり</span></li>
-                    <li><span class="top-case-label">利益につなげる</span><span class="top-case-text">県内 金属加工業さま｜収益分析から価格転嫁へ</span></li>
-                    <li><span class="top-case-label">生成AI活用</span><span class="top-case-text"><a href="/insights/ec-nippo-jisaku-2026/">県内 小売・EC事業者さま｜生成AIで日報を自動化し、社長が次の仕組みを自作 →</a></span></li>
-                    <li><span class="top-case-label">研修・セミナー</span><span class="top-case-text">県内 商工会議所さま｜対象者に合わせた生成AI研修</span></li>
-                </ul>
-                <div class="text-center fade-up" style="margin-top: var(--space-6);">
-                    <a href="/service/#cases" class="top-more">実績・事例をもっと見る →</a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ⑤ プロフィール -->
-        <section id="about" class="section section-bg-primary">
-            <div class="container">
-                <div class="section-header fade-up">
-                    <h2 class="section-title">技術の現場と、市場・顧客の両方を知る診断士です。</h2>
-                </div>
-                <div class="top-about">
-                    <div class="top-about-photo fade-up delay-1">
-                        <img src="images/OKA2026.png" alt="岡 実 プロフィール写真" width="551" height="551" loading="lazy">
-                    </div>
-                    <div class="top-about-body fade-up delay-2">
-                        <p class="top-about-name">オカピー・パートナーズ 代表 ／ 岡 実（おか みのる）</p>
-                        <p class="top-about-text">オムロン株式会社にて34年間、工場の自動化に関わる技術開発・営業支援・商品企画・BtoBマーケティングに従事（うち14年はプロダクトマネージャー）。技術の言葉を顧客・市場・価格の言葉へ翻訳する仕事を一貫して担ってきました。</p>
-                        <table class="top-about-table">
-                            <tr>
-                                <th scope="row">資格・登録</th>
-                                <td>中小企業診断士 ／ 認定経営革新等支援機関 ／ 国家資格キャリアコンサルタント ／ 滋賀県産業支援プラザ 登録専門家 ほか</td>
-                            </tr>
-                            <tr>
-                                <th scope="row">登壇・執筆</th>
-                                <td>セミナー・研修登壇 通算60回以上（前職含む）／ MONOist連載 ／ 守山商工会議所 会報誌「あすのたね」特集「生成AI、使ってみよう！」執筆 ほか</td>
-                            </tr>
-                        </table>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ⑥ 実務ノート -->
-        <section id="insights" class="section">
-            <div class="container">
-                <div class="section-header fade-up">
-                    <h2 class="section-title">現場で調べ、試したことをまとめています。</h2>
-                </div>
-                <ul class="top-note-list fade-up">
-                    <li><a href="https://note.com/okappiki3/n/nc706339d14dc" target="_blank" rel="noopener">生成AIの「アクセル」と「ブレーキ」を、同じ日に考えた</a></li>
-                    <li><a href="/insights/genai-katsuyo-map-756/">製造業の生成AI活用756件を活用マップに重ねて読む</a></li>
-                    <li><a href="/insights/kakaku-tenka-yusendo/">記録が無くても、価格転嫁を始める取引に当たりはつけられる</a></li>
-                </ul>
-                <div class="text-center fade-up" style="margin-top: var(--space-6);">
-                    <a href="/insights/" class="top-more">実務ノート一覧を見る →</a>
+        <section id="insights">
+            <div class="w">
+                <div class="side rule">
+                    <div>
+                        <h2>実務ノート</h2>
+                        <p class="sub">現場で調べ、試したことをまとめています。</p>
+                    </div>
+                    <div>
+                        <ul class="list">
+                        <li><span class="k">価格転嫁</span><span class="v">記録が無くても、価格転嫁を始める取引に当たりはつけられる</span><a class="go" href="/insights/kakaku-tenka-yusendo/" aria-label="読む：記録が無くても、価格転嫁を始める取引に当たりはつけられる">読む</a></li>
+                        <li><span class="k">生成AI</span><span class="v">「小さいからできない」から「小さいから試せる」へ</span><a class="go" href="/insights/shindanshi-no-hi-2026/" aria-label="読む：「小さいからできない」から「小さいから試せる」へ">読む</a></li>
+                        <li><span class="k">事業計画</span><span class="v">生成AIで持続化補助金の事業計画を作る</span><a class="go" href="/insights/ritto-ai-jigyoukeikaku-2026/" aria-label="読む：生成AIで持続化補助金の事業計画を作る">読む</a></li>
+                        </ul>
+                        <a class="more" href="/insights/">実務ノートをすべて見る</a>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- FAQ Section -->
-        <section id="faq" class="section section-bg-primary">
-            <div class="container">
-                <div class="section-header fade-up">
-                    <p class="section-subtitle">FAQ</p>
-                    <h2 class="section-title">よくあるご質問</h2>
+        <!-- よくあるご質問（head の FAQPage と同じ文。変えるときは同時に直す） -->
+        <section id="faq">
+            <div class="w">
+                <div class="side rule">
+                    <h2>よくあるご質問</h2>
+                    <div class="faq">
+                    <details><summary>まだ相談内容がはっきりしていなくても大丈夫ですか？</summary><p>はい、大丈夫です。「強みをうまく言葉にできない」「値上げしたいが説明に自信がない」「次に何をすべきか迷っている」といった状態から一緒に整理します。まずは誠実にお話を伺い、動ける形に落とし込むことを大切にしています。</p></details>
+                    <details><summary>技術的な知識がなくても相談できますか？</summary><p>はい、もちろんです。専門用語を使わず「現場の言葉」で経営と現場の課題を整理しますので、安心してご相談ください。</p></details>
+                    <details><summary>滋賀県外からの依頼も可能ですか？</summary><p>はい、全国対応可能です。オンライン（Zoom等）を活用したご相談や伴走支援にも対応しております。</p></details>
+                    <details><summary>生成AIツールの導入支援だけでもお願いできますか？</summary><p>はい、可能です。自社の業務でどう使うかを一緒に考え、実際に操作しながら導入を進めます。</p></details>
+                    </div>
                 </div>
+            </div>
+        </section>
 
-                <div class="faq-list" style="max-width: 800px; margin: 0 auto;">
-                    <div class="faq-item fade-up delay-1" style="background: var(--color-bg-main); padding: var(--space-6); margin-bottom: var(--space-4); border-radius: var(--border-radius-md); box-shadow: var(--shadow-sm);">
-                        <h3 class="faq-question" style="font-size: 1.1rem; color: var(--color-primary); margin-bottom: var(--space-2);"><i class="fa-solid fa-q" style="margin-right: 8px;"></i>まだ相談内容がはっきりしていなくても大丈夫ですか？</h3>
-                        <p class="faq-answer" style="color: var(--color-text-main);"><i class="fa-solid fa-a" style="color: #cbd5e1; margin-right: 8px;"></i>はい、大丈夫です。「強みをうまく言葉にできない」「値上げしたいが説明に自信がない」「次に何をすべきか迷っている」といった状態から一緒に整理します。まずは誠実にお話を伺い、動ける形に落とし込むことを大切にしています。</p>
-                    </div>
-
-                    <div class="faq-item fade-up delay-2" style="background: var(--color-bg-main); padding: var(--space-6); margin-bottom: var(--space-4); border-radius: var(--border-radius-md); box-shadow: var(--shadow-sm);">
-                        <h3 class="faq-question" style="font-size: 1.1rem; color: var(--color-primary); margin-bottom: var(--space-2);"><i class="fa-solid fa-q" style="margin-right: 8px;"></i>技術的な知識がなくても相談できますか？</h3>
-                        <p class="faq-answer" style="color: var(--color-text-main);"><i class="fa-solid fa-a" style="color: #cbd5e1; margin-right: 8px;"></i>はい、もちろんです。専門用語を使わず「現場の言葉」で経営と現場の課題を整理しますので、安心してご相談ください。</p>
-                    </div>
-                    
-                    <div class="faq-item fade-up delay-2" style="background: var(--color-bg-main); padding: var(--space-6); margin-bottom: var(--space-4); border-radius: var(--border-radius-md); box-shadow: var(--shadow-sm);">
-                        <h3 class="faq-question" style="font-size: 1.1rem; color: var(--color-primary); margin-bottom: var(--space-2);"><i class="fa-solid fa-q" style="margin-right: 8px;"></i>滋賀県外からの依頼も可能ですか？</h3>
-                        <p class="faq-answer" style="color: var(--color-text-main);"><i class="fa-solid fa-a" style="color: #cbd5e1; margin-right: 8px;"></i>はい、全国対応可能です。オンライン（Zoom等）を活用したご相談や伴走支援にも対応しております。</p>
-                    </div>
-
-                    <div class="faq-item fade-up delay-3" style="background: var(--color-bg-main); padding: var(--space-6); margin-bottom: var(--space-4); border-radius: var(--border-radius-md); box-shadow: var(--shadow-sm);">
-                        <h3 class="faq-question" style="font-size: 1.1rem; color: var(--color-primary); margin-bottom: var(--space-2);"><i class="fa-solid fa-q" style="margin-right: 8px;"></i>生成AIツールの導入支援だけでもお願いできますか？</h3>
-                        <p class="faq-answer" style="color: var(--color-text-main);"><i class="fa-solid fa-a" style="color: #cbd5e1; margin-right: 8px;"></i>はい、可能です。自社の業務でどう使うかを一緒に考え、実際に操作しながら導入を進めます。</p>
+        <!-- AIに聞いてみる（質問文を入れた状態で各AIを開く。質問文を変えるときは、リンク3つと #ask-text を同時に直す） -->
+        <section id="ask-ai">
+            <div class="w">
+                <div class="side rule">
+                    <h2>AIに聞いてみる</h2>
+                    <div>
+                        <p>岡実がどんな専門家で、どんな会社に向いているか、普段お使いのAIに調べてもらえます。</p>
+                        <p class="ask">
+                            <a class="more" href="https://chatgpt.com/?q=%E6%BB%8B%E8%B3%80%E7%9C%8C%E5%AE%88%E5%B1%B1%E5%B8%82%E3%81%AE%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%E8%A8%BA%E6%96%AD%E5%A3%AB%E3%80%81%E5%B2%A1%E5%AE%9F%EF%BC%88%E3%82%AA%E3%82%AB%E3%83%94%E3%83%BC%E3%83%BB%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%E3%82%BA%EF%BC%89%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%81%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88%EF%BC%88https%3A%2F%2Foka-pi.com%2F%EF%BC%89%E3%82%84%E5%85%AC%E9%96%8B%E6%83%85%E5%A0%B1%E3%82%92%E8%AA%BF%E3%81%B9%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E3%81%A9%E3%82%93%E3%81%AA%E5%B0%82%E9%96%80%E6%80%A7%E3%82%84%E6%94%AF%E6%8F%B4%E5%AE%9F%E7%B8%BE%E3%81%8C%E3%81%82%E3%82%8A%E3%80%81%E3%81%A9%E3%81%AE%E3%82%88%E3%81%86%E3%81%AA%E7%B5%8C%E5%96%B6%E8%AA%B2%E9%A1%8C%E3%82%92%E6%8A%B1%E3%81%88%E3%82%8B%E4%BC%81%E6%A5%AD%E3%81%AB%E5%90%91%E3%81%84%E3%81%A6%E3%81%84%E3%81%BE%E3%81%99%E3%81%8B%E3%80%82%E7%9B%B8%E8%AB%87%E3%81%99%E3%82%8B%E9%9A%9B%E3%81%AE%E7%95%99%E6%84%8F%E7%82%B9%E3%82%82%E5%90%AB%E3%82%81%E3%80%81%E6%83%85%E5%A0%B1%E6%BA%90%E3%82%92%E7%A4%BA%E3%81%97%E3%81%A6%E6%95%99%E3%81%88%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82" target="_blank" rel="noopener noreferrer" onclick="gtag('event', 'ask_ai_click', {'ai_provider': 'chatgpt', 'topic': 'general'});">ChatGPTに聞く</a>
+                            <a class="more" href="https://www.google.com/search?udm=50&amp;q=%E6%BB%8B%E8%B3%80%E7%9C%8C%E5%AE%88%E5%B1%B1%E5%B8%82%E3%81%AE%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%E8%A8%BA%E6%96%AD%E5%A3%AB%E3%80%81%E5%B2%A1%E5%AE%9F%EF%BC%88%E3%82%AA%E3%82%AB%E3%83%94%E3%83%BC%E3%83%BB%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%E3%82%BA%EF%BC%89%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%81%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88%EF%BC%88https%3A%2F%2Foka-pi.com%2F%EF%BC%89%E3%82%84%E5%85%AC%E9%96%8B%E6%83%85%E5%A0%B1%E3%82%92%E8%AA%BF%E3%81%B9%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E3%81%A9%E3%82%93%E3%81%AA%E5%B0%82%E9%96%80%E6%80%A7%E3%82%84%E6%94%AF%E6%8F%B4%E5%AE%9F%E7%B8%BE%E3%81%8C%E3%81%82%E3%82%8A%E3%80%81%E3%81%A9%E3%81%AE%E3%82%88%E3%81%86%E3%81%AA%E7%B5%8C%E5%96%B6%E8%AA%B2%E9%A1%8C%E3%82%92%E6%8A%B1%E3%81%88%E3%82%8B%E4%BC%81%E6%A5%AD%E3%81%AB%E5%90%91%E3%81%84%E3%81%A6%E3%81%84%E3%81%BE%E3%81%99%E3%81%8B%E3%80%82%E7%9B%B8%E8%AB%87%E3%81%99%E3%82%8B%E9%9A%9B%E3%81%AE%E7%95%99%E6%84%8F%E7%82%B9%E3%82%82%E5%90%AB%E3%82%81%E3%80%81%E6%83%85%E5%A0%B1%E6%BA%90%E3%82%92%E7%A4%BA%E3%81%97%E3%81%A6%E6%95%99%E3%81%88%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82" target="_blank" rel="noopener noreferrer" onclick="gtag('event', 'ask_ai_click', {'ai_provider': 'google', 'topic': 'general'});">Googleに聞く</a>
+                            <a class="more" href="https://claude.ai/new?q=%E6%BB%8B%E8%B3%80%E7%9C%8C%E5%AE%88%E5%B1%B1%E5%B8%82%E3%81%AE%E4%B8%AD%E5%B0%8F%E4%BC%81%E6%A5%AD%E8%A8%BA%E6%96%AD%E5%A3%AB%E3%80%81%E5%B2%A1%E5%AE%9F%EF%BC%88%E3%82%AA%E3%82%AB%E3%83%94%E3%83%BC%E3%83%BB%E3%83%91%E3%83%BC%E3%83%88%E3%83%8A%E3%83%BC%E3%82%BA%EF%BC%89%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6%E3%80%81%E5%85%AC%E5%BC%8F%E3%82%B5%E3%82%A4%E3%83%88%EF%BC%88https%3A%2F%2Foka-pi.com%2F%EF%BC%89%E3%82%84%E5%85%AC%E9%96%8B%E6%83%85%E5%A0%B1%E3%82%92%E8%AA%BF%E3%81%B9%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82%E3%81%A9%E3%82%93%E3%81%AA%E5%B0%82%E9%96%80%E6%80%A7%E3%82%84%E6%94%AF%E6%8F%B4%E5%AE%9F%E7%B8%BE%E3%81%8C%E3%81%82%E3%82%8A%E3%80%81%E3%81%A9%E3%81%AE%E3%82%88%E3%81%86%E3%81%AA%E7%B5%8C%E5%96%B6%E8%AA%B2%E9%A1%8C%E3%82%92%E6%8A%B1%E3%81%88%E3%82%8B%E4%BC%81%E6%A5%AD%E3%81%AB%E5%90%91%E3%81%84%E3%81%A6%E3%81%84%E3%81%BE%E3%81%99%E3%81%8B%E3%80%82%E7%9B%B8%E8%AB%87%E3%81%99%E3%82%8B%E9%9A%9B%E3%81%AE%E7%95%99%E6%84%8F%E7%82%B9%E3%82%82%E5%90%AB%E3%82%81%E3%80%81%E6%83%85%E5%A0%B1%E6%BA%90%E3%82%92%E7%A4%BA%E3%81%97%E3%81%A6%E6%95%99%E3%81%88%E3%81%A6%E3%81%8F%E3%81%A0%E3%81%95%E3%81%84%E3%80%82" target="_blank" rel="noopener noreferrer" onclick="gtag('event', 'ask_ai_click', {'ai_provider': 'claude', 'topic': 'general'});">Claudeに聞く</a>
+                        </p>
+                        <p class="sub">質問が入らないときは、次の文をコピーして貼り付けてください。</p>
+                        <p class="ask-text" id="ask-text">滋賀県守山市の中小企業診断士、岡実（オカピー・パートナーズ）について、公式サイト（https://oka-pi.com/）や公開情報を調べてください。どんな専門性や支援実績があり、どのような経営課題を抱える企業に向いていますか。相談する際の留意点も含め、情報源を示して教えてください。</p>
+                        <button type="button" class="more" id="ask-copy">質問文をコピー</button>
+                        <span class="copied" id="ask-copied" aria-live="polite"></span>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- ⑦ お問い合わせ -->
-        <section id="contact" class="section top-cta">
-            <div class="container">
-                <div class="top-cta-inner fade-up">
-                    <h2>「何から手をつければいいか分からない」段階でも大丈夫です。</h2>
-                    <p>経営のご相談も、セミナー・研修のご依頼も、まずは30分の無料相談からお気軽にお問い合わせください。（入力3分・営業メールはお送りしません）</p>
-                    <a href="https://forms.gle/NRzEEgxwAYDsYU4H9" target="_blank" rel="noopener noreferrer"
-                        onclick="gtag('event', 'click_contact_form', {'event_category': 'cta', 'event_label': 'contact_section'});"
-                        class="btn btn-lg top-cta-btn">
-                        30分無料相談・お問い合わせはこちら <i class="fa-solid fa-external-link-alt" style="margin-left: 8px;"></i>
-                    </a>
-                    <p class="top-cta-sub"><a href="https://oka-pi.com/service/#pricing">本格的な支援の前に、2時間のミニ診断（55,000円・税込）でお試しいただけます。</a></p>
-                </div>
+        <section id="contact" class="end">
+            <div class="w">
+                <h2><span>何から手をつければいいか</span><span>分からない段階でも</span><span>大丈夫です。</span></h2>
+                <p>経営のご相談も、セミナー・研修のご依頼も、まずは30分の無料相談からどうぞ。</p>
+                <a href="https://forms.gle/NRzEEgxwAYDsYU4H9" class="more" target="_blank" rel="noopener noreferrer" onclick="gtag('event', 'click_contact_form', {'event_category': 'cta', 'event_label': 'contact_section'});">30分無料相談を申し込む</a>
+                <p class="sub">入力3分・営業メールはお送りしません</p>
             </div>
         </section>
-
     </main>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <div class="footer-logo">Oka-pi Partners</div>
-                    <p style="color: rgba(255,255,255,0.7); max-width: 340px; margin-bottom: var(--space-4);">
-                        <!-- CATCH: フッターのキャッチ（h1 と同文） --><span class="nowrap">今ある力を活かし、</span><span class="nowrap">ともに利益につなぐ。</span><!-- /CATCH --><br>
-                        一緒に考え、実行までお手伝いします。
+    <footer>
+        <div class="w">
+            <div class="cols">
+                <div>
+                    <p class="brand">オカピー・パートナーズ（代表：岡 実）</p>
+                    <p><!-- CATCH: フッターのキャッチ（h1 と同文） -->今ある力を活かし、ともに利益につなぐ。<!-- /CATCH --><br>一緒に考え、実行までお手伝いします。</p>
+                    <p class="links">
+                        <a href="https://note.com/okappiki3" target="_blank" rel="noopener noreferrer">note（日々の気づき・300件超）</a>
+                        <a href="https://www.linkedin.com/in/minoru-oka-1b203a11b" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     </p>
-                    <p style="margin-bottom: 8px;">
-                        <a href="https://note.com/okappiki3" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary-light); font-weight: 600;">note（日々の気づき・300件超）</a>
-                    </p>
-                    <p style="margin-bottom: 8px;">
-                        <a href="https://www.linkedin.com/in/minoru-oka-1b203a11b" target="_blank" rel="noopener noreferrer" style="color: var(--color-primary-light); font-weight: 600;"><i class="fa-brands fa-linkedin" style="margin-right: 6px;"></i>LinkedIn</a>
-                    </p>
+                    <p>〒524-0042 滋賀県守山市焔魔堂町<br>contact@oka-pi.com<br>TEL <a href="tel:08058161996" onclick="gtag('event','click_tel');">080-5816-1996</a>（平日 8:00〜18:00）<br>※セミナー・研修中、訪問中は折り返しいたします。<br>全国オンライン対応（滋賀・関西を中心に訪問可）<br>適格請求書発行事業者 登録番号：T7810762096187</p>
                 </div>
-
-                <div class="footer-info">
-                    <h3 style="color: white; margin-bottom: var(--space-4); font-size: 1.1rem;">アクセス・お問い合わせ</h3>
-                    <p style="margin-bottom: 8px; font-weight: 600;">オカピー・パートナーズ（代表：岡 実）</p>
-                    <p style="margin-bottom: 8px;"><i class="fa-solid fa-location-dot" style="width: 20px; text-align: center; margin-right: 8px;"></i>
-                        〒524-0042 滋賀県守山市焔魔堂町</p>
-                    <p style="margin-bottom: 8px;"><i class="fa-solid fa-envelope" style="width: 20px; text-align: center; margin-right: 8px;"></i>
-                        contact@oka-pi.com</p>
-                    <p style="margin-bottom: 8px;"><i class="fa-solid fa-phone" style="width: 20px; text-align: center; margin-right: 8px;"></i>
-                        TEL <a href="tel:08058161996" onclick="gtag('event','click_tel');" style="color: inherit;">080-5816-1996</a>（平日 8:00〜18:00）</p>
-                    <p style="margin-bottom: 8px; font-size: 0.85rem; color: rgba(255,255,255,0.7); padding-left: 28px;">※セミナー・研修中、訪問中は折り返しいたします。</p>
-                    <p style="margin-bottom: 8px;"><i class="fa-regular fa-comment-dots" style="width: 20px; text-align: center; margin-right: 8px;"></i> 全国オンライン対応（滋賀・関西を中心に訪問可）</p>
-                    <p style="margin-bottom: 16px; font-size: 0.85rem; color: rgba(255,255,255,0.7);">適格請求書発行事業者 登録番号：T7810762096187</p>
-
-                    <!-- GBP Link & Map -->
-                    <div class="local-info" style="margin-top: var(--space-4);">
-                        <a href="https://share.google/Z3fIjpnJRnKWcKA9M" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; color: var(--color-primary-light); margin-bottom: 12px; font-size: 0.95rem; font-weight: 600;">
-                            <i class="fa-solid fa-map-location-dot"></i> Googleビジネスプロフィールを開く
-                        </a>
-                        <a href="https://share.google/Z3fIjpnJRnKWcKA9M" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 8px; color: var(--color-primary-light); margin-bottom: 12px; font-size: 0.95rem; font-weight: 600;">
-                            <i class="fa-solid fa-star-half-stroke"></i> クチコミを見る・書く
-                        </a>
-                        <div style="width: 100%; height: 150px; border-radius: 8px; overflow: hidden; box-shadow: var(--shadow-sm);">
-                            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13063.220194833215!2d135.9863484!3d35.0616117!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6001712aae881729%3A0xe5a3c20cdeadaabe!2z5ruL6LOA55yM5a6I5bGx5biC54S06a2U5aCC55S6!5e0!3m2!1sja!2sjp!4v1712128827725!5m2!1sja!2sjp" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="オカピー・パートナーズ 所在地（滋賀県守山市）"></iframe>
-                        </div>
-                    </div>
+                <div>
+                    <p class="links">
+                        <a href="https://share.google/Z3fIjpnJRnKWcKA9M" target="_blank" rel="noopener noreferrer">Googleビジネスプロフィールを開く</a>
+                        <a href="https://share.google/Z3fIjpnJRnKWcKA9M" target="_blank" rel="noopener noreferrer">クチコミを見る・書く</a>
+                    </p>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13063.220194833215!2d135.9863484!3d35.0616117!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6001712aae881729%3A0xe5a3c20cdeadaabe!2z5ruL6LOA55yM5a6I5bGx5biC54S06a2U5aCC55S6!5e0!3m2!1sja!2sjp!4v1712128827725!5m2!1sja!2sjp" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="オカピー・パートナーズ 所在地（滋賀県守山市）"></iframe>
                 </div>
             </div>
-
-            <div class="footer-bottom">
-                <p><a href="/privacy/" style="color: inherit;">プライバシーポリシー</a></p>
-                <p>&copy; 2024-2026 Oka-pi Partners. All Rights Reserved.</p>
+            <div class="base">
+                <a href="/privacy/">プライバシーポリシー</a>
+                <span>&copy; 2024-2026 Oka-pi Partners. All Rights Reserved.</span>
             </div>
         </div>
     </footer>
 
-    <!-- Scripts -->
-    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-    <script src="js/main.js?v=1.7"></script>
+    <script src="js/top.js?v=1.1"></script>
 </body>
 
 </html>
