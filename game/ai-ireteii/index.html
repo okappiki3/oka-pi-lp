@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>これ、AIに入れていい？</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="支援の現場で出てきそうな情報を、AIに入れていいか直感で仕分ける、約3分のゲームです。" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@700;800&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        color-scheme: light dark;
+        --bg:#e9f0ef;
+        --bg2:#dfeae8;
+        --surface:#ffffff;
+        --surface2:#f4f8f7;
+        --ink:#17324a;
+        --muted:#5b7183;
+        --line:#c9d8d5;
+        --teal:#0e7c7b;
+        --teal-bg:#dff2ef;
+        --amber:#b97a08;
+        --amber-bg:#fdf0d3;
+        --plum:#86567c;
+        --plum-bg:#f3e4ef;
+        --coral:#d95f43;
+        --coral-bg:#fde7e0;
+        --navy:#17324a;
+        --shadow:0 14px 34px rgba(23,50,74,.14);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#101c26;
+          --bg2:#0c1620;
+          --surface:#1a2b3a;
+          --surface2:#21364a;
+          --ink:#edf4f6;
+          --muted:#a9bfca;
+          --line:#335062;
+          --teal:#4cc2bd;
+          --teal-bg:#123c3d;
+          --amber:#f0b84a;
+          --amber-bg:#423311;
+          --plum:#d8a3cc;
+          --plum-bg:#3c2740;
+          --coral:#ff9a80;
+          --coral-bg:#45261e;
+          --navy:#edf4f6;
+          --shadow:0 14px 34px rgba(0,0,0,.35);
+        }
+      }
+      *{box-sizing:border-box}
+      html{-webkit-text-size-adjust:100%}
+      body{
+        margin:0;
+        font-family:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;
+        background:linear-gradient(180deg,var(--bg),var(--bg2));
+        color:var(--ink);
+        min-height:100dvh;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      button{font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+      button:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+      .wrap{max-width:680px;margin:0 auto;padding:20px 18px 40px}
+      @media (min-width:760px){.wrap{padding-top:40px}}
+
+      /* progress */
+      .progress{display:flex;align-items:center;gap:12px;min-height:36px;margin-bottom:14px}
+      .progress[hidden]{display:none}
+      .progress .label{font-weight:900;font-size:.92rem;letter-spacing:.04em;white-space:nowrap}
+      .dots{display:flex;gap:6px;flex:1}
+      .dots span{height:8px;flex:1;border-radius:99px;background:var(--line);transition:background .3s}
+      .dots span.done{background:var(--teal)}
+      .dots span.now{background:var(--coral)}
+      .progress .count{color:var(--muted);font-weight:700;font-size:.9rem;white-space:nowrap}
+
+      .screen{display:none}
+      .screen.active{display:block;animation:rise .35s ease both}
+      @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+      @media (prefers-reduced-motion:reduce){
+        .screen.active{animation:none}
+        *{transition:none !important}
+      }
+
+      h1,h2{font-family:"M PLUS Rounded 1c","Zen Kaku Gothic New",sans-serif;line-height:1.35;margin:0}
+      .lead{color:var(--muted);font-size:1.06rem;line-height:1.75;font-weight:500}
+
+      /* intro */
+      .intro{padding-top:6vh;text-align:center}
+      .intro .kicker{display:inline-block;background:var(--surface);border:2px solid var(--line);border-radius:99px;padding:6px 16px;font-weight:900;font-size:.9rem;color:var(--teal)}
+      .intro h1{font-size:clamp(2rem,8.5vw,3.1rem);margin:22px 0 14px}
+      .intro h1 .q{color:var(--coral)}
+      .intro .lead{max-width:30em;margin:0 auto}
+      .intro-cards{display:flex;justify-content:center;gap:10px;margin:30px 0 6px}
+      .mini-card{
+        width:104px;height:128px;background:var(--surface);border:2px solid var(--line);border-radius:16px;
+        box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+        font-weight:900;font-size:.86rem;padding:10px 6px;text-align:center;line-height:1.4;
+      }
+      .mini-card:nth-child(1){transform:rotate(-6deg) translateY(8px)}
+      .mini-card:nth-child(3){transform:rotate(6deg) translateY(8px)}
+      .mini-card svg{width:34px;height:34px}
+      .start-btn{
+        margin-top:34px;background:var(--navy);color:var(--bg);border:none;border-radius:99px;
+        font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:1.3rem;
+        padding:18px 64px;min-height:64px;box-shadow:var(--shadow);
+      }
+      @media (prefers-color-scheme:dark){.start-btn{background:var(--teal);color:#0c1620}}
+      .start-btn:active{transform:scale(.98)}
+      .intro .note{margin-top:18px;color:var(--muted);font-weight:700;font-size:.95rem;line-height:1.7}
+
+      /* sorting card */
+      .part-head{margin:4px 0 16px}
+      .part-head h2{font-size:clamp(1.45rem,6vw,1.9rem)}
+      .part-head p{margin:6px 0 0;color:var(--muted);font-weight:700;line-height:1.6}
+      .info-card{
+        position:relative;background:var(--surface);border:2px solid var(--line);border-radius:22px;
+        box-shadow:var(--shadow);padding:34px 24px 30px;text-align:center;overflow:hidden;
+      }
+      .info-card .icon{
+        width:84px;height:84px;margin:0 auto 16px;border-radius:24px;background:var(--surface2);
+        display:flex;align-items:center;justify-content:center;
+      }
+      .info-card .icon svg{width:46px;height:46px}
+      .info-card h3{font-family:"M PLUS Rounded 1c",sans-serif;font-size:clamp(1.35rem,5.6vw,1.7rem);line-height:1.45;margin:0 0 10px}
+      .info-card p{margin:0;color:var(--muted);font-size:1.02rem;line-height:1.7;font-weight:500}
+      .stamp{
+        position:absolute;top:18px;right:14px;transform:rotate(10deg) scale(1.6);opacity:0;
+        border:3px solid currentColor;border-radius:10px;padding:4px 12px;font-weight:900;font-size:1.05rem;
+        pointer-events:none;transition:opacity .15s,transform .15s;background:var(--surface);
+      }
+      .stamp.show{opacity:1;transform:rotate(10deg) scale(1)}
+      .choices{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:18px}
+      .choice{
+        border-radius:18px;border:2.5px solid;padding:16px 6px 14px;min-height:92px;background:var(--surface);
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:var(--ink);
+        transition:transform .12s;
+      }
+      .choice:active{transform:scale(.96)}
+      .choice .main{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:1.14rem;line-height:1.3}
+      .choice .sub{font-size:.8rem;font-weight:700;color:var(--muted);line-height:1.4}
+      .choice.ok{border-color:var(--teal);background:var(--teal-bg)}
+      .choice.ok .main{color:var(--teal)}
+      .choice.cond{border-color:var(--amber);background:var(--amber-bg)}
+      .choice.cond .main{color:var(--amber)}
+      .choice.no{border-color:var(--plum);background:var(--plum-bg)}
+      .choice.no .main{color:var(--plum)}
+      @media (max-width:400px){
+        .choice .main{font-size:1.02rem}
+        .choice .sub{font-size:.74rem}
+      }
+
+      /* president scenes */
+      .president{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px}
+      .avatar{
+        flex:none;width:64px;height:64px;border-radius:50%;background:var(--coral-bg);
+        border:2.5px solid var(--coral);display:flex;align-items:center;justify-content:center;
+      }
+      .avatar svg{width:38px;height:38px}
+      .bubble{
+        position:relative;background:var(--surface);border:2px solid var(--line);border-radius:18px;
+        padding:18px 20px;box-shadow:var(--shadow);flex:1;
+      }
+      .bubble::before{
+        content:"";position:absolute;left:-11px;top:24px;width:18px;height:18px;background:var(--surface);
+        border-left:2px solid var(--line);border-bottom:2px solid var(--line);transform:rotate(45deg);
+      }
+      .bubble .who{font-weight:900;color:var(--coral);font-size:.88rem;margin-bottom:4px}
+      .bubble p{margin:0;font-size:1.16rem;font-weight:700;line-height:1.65}
+      .replies{display:flex;flex-direction:column;gap:12px}
+      .reply{
+        text-align:left;background:var(--surface);border:2.5px solid var(--line);border-radius:18px;
+        padding:18px 20px;min-height:64px;font-size:1.08rem;font-weight:700;line-height:1.6;color:var(--ink);
+        transition:transform .12s,border-color .12s;
+      }
+      .reply:active{transform:scale(.985)}
+      .reply .you{display:block;font-size:.82rem;font-weight:900;color:var(--teal);margin-bottom:3px}
+      .reaction{margin-top:6px}
+      .next-btn{
+        display:block;width:100%;margin-top:22px;background:var(--navy);color:var(--bg);border:none;border-radius:99px;
+        font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:1.15rem;padding:16px;min-height:60px;
+      }
+      @media (prefers-color-scheme:dark){.next-btn{background:var(--teal);color:#0c1620}}
+      .next-btn:active{transform:scale(.98)}
+
+      /* transition */
+      .bridge{text-align:center;padding-top:8vh}
+      .bridge h2{font-size:clamp(1.6rem,7vw,2.2rem);margin-bottom:14px}
+      .bridge .lead{max-width:28em;margin:0 auto}
+
+      /* result */
+      .result-card{
+        background:var(--surface);border:2.5px solid var(--line);border-radius:26px;box-shadow:var(--shadow);
+        padding:26px 22px 24px;
+      }
+      .result-card .rc-head{text-align:center;margin-bottom:20px}
+      .result-card .rc-head .kicker{display:inline-block;background:var(--teal-bg);color:var(--teal);border-radius:99px;padding:5px 16px;font-weight:900;font-size:.88rem}
+      .result-card .rc-head h2{font-size:1.55rem;margin-top:12px}
+      .types{display:grid;grid-template-columns:1fr;gap:14px}
+      @media (min-width:600px){.types{grid-template-columns:1fr 1fr}}
+      .type-box{border-radius:18px;padding:18px;background:var(--surface2);border:2px solid var(--line)}
+      .type-box .t-label{font-size:.84rem;font-weight:900;color:var(--muted);letter-spacing:.05em}
+      .type-box .t-name{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:1.34rem;line-height:1.4;margin:5px 0 8px}
+      .type-box p{margin:0;line-height:1.7;font-size:.98rem;font-weight:500}
+      .dist{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:14px 0 8px;border:1.5px solid var(--line)}
+      .dist span{display:block;height:100%}
+      .dist .d-ok{background:var(--teal)}
+      .dist .d-cond{background:var(--amber)}
+      .dist .d-no{background:var(--plum)}
+      .dist-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.86rem;font-weight:900}
+      .dist-legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+      .sort-list{margin-top:22px}
+      .sort-list h3{font-family:"M PLUS Rounded 1c",sans-serif;font-size:1.08rem;margin:0 0 4px}
+      .sort-list .hint{color:var(--muted);font-size:.9rem;font-weight:700;margin:0 0 12px;line-height:1.6}
+      .sort-row{
+        display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;
+        border-bottom:1.5px dashed var(--line);padding:12px 4px;min-height:52px;color:var(--ink);
+      }
+      .sort-row .name{flex:1;font-weight:700;line-height:1.45;font-size:1rem}
+      .chip{flex:none;border-radius:99px;padding:4px 13px;font-weight:900;font-size:.86rem;border:2px solid}
+      .chip.ok{color:var(--teal);border-color:var(--teal);background:var(--teal-bg)}
+      .chip.cond{color:var(--amber);border-color:var(--amber);background:var(--amber-bg)}
+      .chip.no{color:var(--plum);border-color:var(--plum);background:var(--plum-bg)}
+      .hesitated{flex:none;display:none;background:var(--coral);color:#fff;border-radius:99px;padding:4px 12px;font-weight:900;font-size:.84rem}
+      .sort-row.marked .hesitated{display:inline-block}
+      .sort-row.marked .name{color:var(--coral)}
+      .sort-row .prev{display:block;margin-top:3px;font-size:.84rem;font-weight:900;color:var(--coral)}
+      .talk{
+        margin-top:24px;background:var(--coral-bg);border:2.5px solid var(--coral);border-radius:20px;
+        padding:22px;text-align:center;
+      }
+      .talk .t-q{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:800;font-size:clamp(1.2rem,5.4vw,1.45rem);line-height:1.55;margin:0}
+      .talk p{margin:10px 0 0;line-height:1.75;font-weight:500}
+      .closing{margin-top:24px;text-align:center;line-height:1.85;font-size:1.04rem;font-weight:500}
+      .closing strong{font-weight:900}
+      .again{
+        display:block;margin:26px auto 0;background:none;border:2.5px solid var(--line);color:var(--muted);
+        border-radius:99px;padding:12px 36px;min-height:52px;font-weight:900;font-size:1rem;
+      }
+      .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="progress" id="progress" hidden>
+        <span class="label" id="progress-label">第1部・仕分け</span>
+        <div class="dots" id="progress-dots" aria-hidden="true"></div>
+        <span class="count" id="progress-count"></span>
+      </div>
+      <p class="sr-only" aria-live="polite" id="live"></p>
+
+      <!-- intro -->
+      <section class="screen active intro" id="screen-intro">
+        <span class="kicker">約3分・正解はありません</span>
+        <h1>これ、AIに<br />入れていい<span class="q">？</span></h1>
+        <p class="lead">支援の現場で出てきそうな情報を、直感で仕分けてみてください。後半は、支援先の社長からの相談に答えます。</p>
+        <div class="intro-cards" aria-hidden="true">
+          <div class="mini-card">
+            <svg viewBox="0 0 48 48" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h20l8 8v28H10z"/><path d="M30 6v8h8"/><path d="M16 22h16M16 29h16M16 36h10"/></svg>
+            講演原稿の<br />下書き
+          </div>
+          <div class="mini-card">
+            <svg viewBox="0 0 48 48" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40V22M18 40V12M28 40V26M38 40V8"/><path d="M4 40h40"/></svg>
+            試算表の<br />写真
+          </div>
+          <div class="mini-card">
+            <svg viewBox="0 0 48 48" fill="none" stroke="var(--plum)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="16" r="7"/><path d="M4 42c1-8 6-12 13-12s12 4 13 12"/><path d="M33 10a7 7 0 0 1 0 13M38 31c4 2 6 5 7 11"/></svg>
+            顧客<br />リスト
+          </div>
+        </div>
+        <button class="start-btn" id="start-btn" type="button">はじめる</button>
+        <p class="note">迷ったところが、あとで隣の人と話す種になります。<br />名前や仕事の情報を入力する場面はありません。</p>
+      </section>
+
+      <!-- part 1 : sorting -->
+      <section class="screen" id="screen-sort">
+        <div class="part-head">
+          <h2>AIに入れていい？</h2>
+          <p>深く考えず、直感でどうぞ。</p>
+        </div>
+        <div class="info-card" id="info-card">
+          <span class="stamp" id="stamp"></span>
+          <div class="icon" id="card-icon" aria-hidden="true"></div>
+          <h3 id="card-title"></h3>
+          <p id="card-desc"></p>
+        </div>
+        <div class="choices" role="group" aria-label="仕分けを選ぶ">
+          <button class="choice ok" type="button" data-choice="ok">
+            <span class="main">入れていい</span><span class="sub">そのまま入れる</span>
+          </button>
+          <button class="choice cond" type="button" data-choice="cond">
+            <span class="main">条件付き</span><span class="sub">工夫すれば入れる</span>
+          </button>
+          <button class="choice no" type="button" data-choice="no">
+            <span class="main">やめておく</span><span class="sub">入れない</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- bridge -->
+      <section class="screen bridge" id="screen-bridge">
+        <h2>仕分け、おつかれさまでした</h2>
+        <p class="lead">次は支援先の社長から、相談が2つ届きます。あなたなら、どう返しますか。</p>
+        <button class="start-btn" id="bridge-btn" type="button">相談を聞く</button>
+      </section>
+
+      <!-- part 2 : president -->
+      <section class="screen" id="screen-scene">
+        <div class="part-head">
+          <h2>社長に、どう答える？</h2>
+          <p>いちばん近い返し方を選んでください。</p>
+        </div>
+        <div class="president">
+          <div class="avatar" aria-hidden="true">
+            <svg viewBox="0 0 48 48" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="15" r="8"/><path d="M8 42c2-9 8-13 16-13s14 4 16 13"/><path d="M24 29l-3 6 3 4 3-4z"/></svg>
+          </div>
+          <div class="bubble">
+            <div class="who">支援先の社長</div>
+            <p id="scene-text"></p>
+          </div>
+        </div>
+        <div class="replies" id="replies"></div>
+        <div class="reaction" id="reaction" hidden>
+          <div class="president">
+            <div class="avatar" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="15" r="8"/><path d="M8 42c2-9 8-13 16-13s14 4 16 13"/><path d="M24 29l-3 6 3 4 3-4z"/></svg>
+            </div>
+            <div class="bubble">
+              <div class="who">社長の反応</div>
+              <p id="reaction-text"></p>
+            </div>
+          </div>
+          <button class="next-btn" id="scene-next" type="button">次へ</button>
+        </div>
+      </section>
+
+      <!-- result -->
+      <section class="screen" id="screen-result">
+        <div class="result-card">
+          <div class="rc-head">
+            <span class="kicker">見せ合いカード</span>
+            <h2>あなたの傾向は、こんな感じ</h2>
+          </div>
+          <div class="types">
+            <div class="type-box">
+              <div class="t-label">仕分けの傾向</div>
+              <div class="t-name" id="sort-type-name"></div>
+              <p id="sort-type-desc"></p>
+              <div class="dist" id="dist" aria-hidden="true"></div>
+              <div class="dist-legend" id="dist-legend"></div>
+            </div>
+            <div class="type-box">
+              <div class="t-label">社長への返し方</div>
+              <div class="t-name" id="reply-type-name"></div>
+              <p id="reply-type-desc"></p>
+            </div>
+          </div>
+
+          <div class="sort-list">
+            <h3>あなたの仕分け</h3>
+            <p class="hint">一番迷ったカードを1つタップすると、印が付きます（任意）。</p>
+            <div id="sort-rows"></div>
+          </div>
+
+          <div class="talk">
+            <p class="t-q">隣の人と比べてみてください。<br />どのカードで一番迷いましたか？</p>
+            <p>「当たり前」が人によって違うところに、今日の話の入口があります。</p>
+          </div>
+        </div>
+
+        <p class="closing">
+          迷うのは、判断している証拠です。<br />
+          名前を外す、入れる範囲を決める、学習に使われない環境を選ぶ、相手に伝えておく——<strong>工夫すれば、使える場面は広がります。</strong><br />
+          今日の話は、その「工夫」の話です。
+        </p>
+        <button class="again" id="again-btn" type="button">もう一度遊ぶ</button>
+      </section>
+    </main>
+
+    <script>
+      var ICONS = {
+        doc: '<svg viewBox="0 0 48 48" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M10 6h20l8 8v28H10z"/><path d="M30 6v8h8"/><path d="M16 22h16M16 29h16M16 36h10"/></svg>',
+        people: '<svg viewBox="0 0 48 48" fill="none" stroke="var(--plum)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="17" cy="16" r="7"/><path d="M4 42c1-8 6-12 13-12s12 4 13 12"/><path d="M33 10a7 7 0 0 1 0 13M38 31c4 2 6 5 7 11"/></svg>',
+        globe: '<svg viewBox="0 0 48 48" fill="none" stroke="var(--teal)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="18"/><path d="M6 24h36M24 6c5 5 7 11 7 18s-2 13-7 18c-5-5-7-11-7-18s2-13 7-18z"/></svg>',
+        chart: '<svg viewBox="0 0 48 48" fill="none" stroke="var(--coral)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40V22M18 40V12M28 40V26M38 40V8"/><path d="M4 40h40"/></svg>',
+        bars: '<svg viewBox="0 0 48 48" fill="none" stroke="var(--amber)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="26" width="8" height="14" rx="2"/><rect x="20" y="16" width="8" height="24" rx="2"/><rect x="33" y="8" width="8" height="32" rx="2"/></svg>',
+        memo: '<svg viewBox="0 0 48 48" fill="none" stroke="var(--plum)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="5" width="28" height="38" rx="3"/><path d="M17 5v38"/><path d="M23 15h9M23 23h9M23 31h6"/></svg>'
+      };
+
+      var CARDS = [
+        { icon: "doc",    title: "自分の講演原稿の下書き", desc: "言い回しを整えて、読みやすくしてほしい。" },
+        { icon: "people", title: "顧客リスト", desc: "会社名・担当者名・電話番号が並んでいます。" },
+        { icon: "globe",  title: "業界の一般的な動向", desc: "公開されている調査やニュースのまとめです。" },
+        { icon: "chart",  title: "売上高が入った試算表の写真", desc: "数字の傾向を読み取ってほしい。" },
+        { icon: "bars",   title: "匿名化したアンケート結果", desc: "会社名や氏名は、すでに外してあります。" },
+        { icon: "memo",   title: "支援先の社長の氏名が入った訪問メモ", desc: "要約してほしい。氏名が何度も出てきます。" }
+      ];
+
+      var SCENES = [
+        {
+          text: "顧客リストをAIに入れて、売れそうな先を分析したいんやけど。",
+          options: [
+            { kind: "push",    text: "いいですね。まず試してみましょう。", reaction: "お、早いな。じゃあ今日やってみるか。" },
+            { kind: "balance", text: "名前や電話番号を外せば、傾向の分析はできますよ。", reaction: "なるほど、それなら安心やな。" },
+            { kind: "careful", text: "個人情報が入っているので、やめておきましょう。", reaction: "そうか……じゃあ今まで通り、勘でいくか。" }
+          ]
+        },
+        {
+          text: "社員が勝手にAIを使ってるみたいで。止めた方がいいんかな。",
+          options: [
+            { kind: "careful", text: "一度全員止めて、ルールを決めましょう。", reaction: "分かった。明日から禁止にするわ。" },
+            { kind: "push",    text: "止める前に、どう使っているか聞いてみましょう。", reaction: "ほぉ、怒る前に聞くんか。" },
+            { kind: "balance", text: "使っていい範囲を決めて、みんなで共有しましょう。", reaction: "それなら現場も納得しそうやな。" }
+          ]
+        }
+      ];
+
+      var CHOICE_LABEL = { ok: "入れていい", cond: "条件付き", no: "やめておく" };
+      var TOTAL = CARDS.length + SCENES.length;
+
+      var sortAnswers = [];
+      var firstSortAnswers = null;
+      var replyAnswers = [];
+      var cardIndex = 0;
+      var sceneIndex = 0;
+      var locked = false;
+
+      function $(id) { return document.getElementById(id); }
+
+      function show(id) {
+        var screens = document.querySelectorAll(".screen");
+        for (var i = 0; i < screens.length; i++) screens[i].classList.remove("active");
+        $(id).classList.add("active");
+        window.scrollTo(0, 0);
+      }
+
+      function setProgress(done, label) {
+        var bar = $("progress");
+        if (done === null) { bar.hidden = true; return; }
+        bar.hidden = false;
+        $("progress-label").textContent = label;
+        $("progress-count").textContent = (done + 1) + " / " + TOTAL;
+        var dots = $("progress-dots");
+        dots.innerHTML = "";
+        for (var i = 0; i < TOTAL; i++) {
+          var s = document.createElement("span");
+          if (i < done) s.className = "done";
+          else if (i === done) s.className = "now";
+          dots.appendChild(s);
+        }
+      }
+
+      function announce(msg) { $("live").textContent = msg; }
+
+      /* ---- part 1 ---- */
+      function renderCard() {
+        var card = CARDS[cardIndex];
+        setProgress(cardIndex, "第1部・仕分け");
+        $("card-icon").innerHTML = ICONS[card.icon];
+        $("card-title").textContent = card.title;
+        $("card-desc").textContent = card.desc;
+        var stamp = $("stamp");
+        stamp.className = "stamp";
+        stamp.textContent = "";
+        announce("カード" + (cardIndex + 1) + "。" + card.title);
+      }
+
+      function choose(choice) {
+        if (locked) return;
+        locked = true;
+        sortAnswers[cardIndex] = choice;
+        var stamp = $("stamp");
+        stamp.textContent = CHOICE_LABEL[choice];
+        stamp.style.color = choice === "ok" ? "var(--teal)" : choice === "cond" ? "var(--amber)" : "var(--plum)";
+        stamp.classList.add("show");
+        setTimeout(function () {
+          locked = false;
+          cardIndex++;
+          if (cardIndex < CARDS.length) {
+            renderCard();
+          } else {
+            setProgress(CARDS.length, "第2部・相談");
+            show("screen-bridge");
+            announce("仕分けが終わりました。次は社長からの相談です。");
+          }
+        }, 520);
+      }
+
+      /* ---- part 2 ---- */
+      function renderScene() {
+        var scene = SCENES[sceneIndex];
+        setProgress(CARDS.length + sceneIndex, "第2部・相談");
+        $("scene-text").textContent = scene.text;
+        $("reaction").hidden = true;
+        var box = $("replies");
+        box.innerHTML = "";
+        scene.options.forEach(function (opt) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "reply";
+          var you = document.createElement("span");
+          you.className = "you";
+          you.textContent = "あなたの返し";
+          btn.appendChild(you);
+          btn.appendChild(document.createTextNode(opt.text));
+          btn.addEventListener("click", function () { answerScene(opt); });
+          box.appendChild(btn);
+        });
+        $("scene-next").textContent = sceneIndex === SCENES.length - 1 ? "結果を見る" : "次の相談へ";
+        announce("社長の相談" + (sceneIndex + 1) + "。" + scene.text);
+      }
+
+      function answerScene(opt) {
+        replyAnswers[sceneIndex] = opt.kind;
+        $("replies").innerHTML = "";
+        $("reaction-text").textContent = "「" + opt.reaction + "」";
+        $("reaction").hidden = false;
+        announce("社長の反応。" + opt.reaction);
+        $("scene-next").focus();
+      }
+
+      /* ---- result ---- */
+      function sortType(counts) {
+        if (counts.cond >= 3) return {
+          name: "条件を整えるタイプ",
+          desc: "「そのまま」か「ダメ」かで終わらせず、名前を外す・範囲を絞るといった工夫を探す傾向です。"
+        };
+        if (counts.no >= 3) return {
+          name: "慎重に見極めるタイプ",
+          desc: "大事な情報を守る感覚が強い傾向です。安心できる条件が分かれば、使える場面も広がります。"
+        };
+        if (counts.ok >= 3) return {
+          name: "まず試してみるタイプ",
+          desc: "便利さを逃さない前向きさが強みです。入れる前に「誰の情報か」を一拍置くと、さらに安心です。"
+        };
+        return {
+          name: "場面で切り替えるタイプ",
+          desc: "情報の種類で判断を変えています。その切り替えの理由が、隣の人との話の種になります。"
+        };
+      }
+
+      function replyType(answers) {
+        var key = answers.slice().sort().join("+");
+        var map = {
+          "push+push":       { name: "推進派", desc: "社長の「やってみたい」をまず受け止める返し方。勢いを止めないのが強みです。" },
+          "careful+careful": { name: "慎重派", desc: "リスクを先に伝えて、社長を守る返し方。信頼される理由がここにあります。" },
+          "balance+balance": { name: "バランス派", desc: "「できる形」に変えて提案する返し方。安心と便利さの両方を届けます。" },
+          "balance+push":    { name: "前向きバランス派", desc: "進めたい気持ちを受け止めつつ、条件も添える返し方です。" },
+          "balance+careful": { name: "安心づくり派", desc: "守るべきところは守り、使える形も示す返し方です。" },
+          "careful+push":    { name: "使い分け派", desc: "場面によって背中を押したり、ブレーキをかけたり。その判断の理由を、ぜひ聞かせてください。" }
+        };
+        return map[key] || map["balance+balance"];
+      }
+
+      function renderResult() {
+        setProgress(null);
+        var counts = { ok: 0, cond: 0, no: 0 };
+        sortAnswers.forEach(function (a) { counts[a]++; });
+
+        var st = sortType(counts);
+        $("sort-type-name").textContent = st.name;
+        $("sort-type-desc").textContent = st.desc;
+
+        var dist = $("dist");
+        dist.innerHTML = "";
+        [["ok", counts.ok], ["cond", counts.cond], ["no", counts.no]].forEach(function (pair) {
+          if (pair[1] === 0) return;
+          var s = document.createElement("span");
+          s.className = "d-" + pair[0];
+          s.style.width = (pair[1] / CARDS.length * 100) + "%";
+          dist.appendChild(s);
+        });
+        $("dist-legend").innerHTML =
+          '<span><i style="background:var(--teal)"></i>入れていい ' + counts.ok + '枚</span>' +
+          '<span><i style="background:var(--amber)"></i>条件付き ' + counts.cond + '枚</span>' +
+          '<span><i style="background:var(--plum)"></i>やめておく ' + counts.no + '枚</span>';
+
+        var rt = replyType(replyAnswers);
+        $("reply-type-name").textContent = rt.name;
+        $("reply-type-desc").textContent = rt.desc;
+
+        var rows = $("sort-rows");
+        rows.innerHTML = "";
+        CARDS.forEach(function (card, i) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "sort-row";
+          btn.setAttribute("aria-pressed", "false");
+          btn.setAttribute("aria-label", card.title + "。" + CHOICE_LABEL[sortAnswers[i]] + "。一番迷ったカードとして印を付ける");
+          var name = document.createElement("span");
+          name.className = "name";
+          name.textContent = card.title;
+          if (firstSortAnswers && firstSortAnswers[i] && firstSortAnswers[i] !== sortAnswers[i]) {
+            var prev = document.createElement("span");
+            prev.className = "prev";
+            prev.textContent = "1回目は『" + CHOICE_LABEL[firstSortAnswers[i]] + "』";
+            name.appendChild(prev);
+          }
+          var mark = document.createElement("span");
+          mark.className = "hesitated";
+          mark.textContent = "迷った";
+          var chip = document.createElement("span");
+          chip.className = "chip " + sortAnswers[i];
+          chip.textContent = CHOICE_LABEL[sortAnswers[i]];
+          btn.appendChild(name);
+          btn.appendChild(mark);
+          btn.appendChild(chip);
+          btn.addEventListener("click", function () {
+            var was = btn.classList.contains("marked");
+            var all = rows.querySelectorAll(".sort-row");
+            for (var j = 0; j < all.length; j++) {
+              all[j].classList.remove("marked");
+              all[j].setAttribute("aria-pressed", "false");
+            }
+            if (!was) {
+              btn.classList.add("marked");
+              btn.setAttribute("aria-pressed", "true");
+            }
+          });
+          rows.appendChild(btn);
+        });
+
+        show("screen-result");
+        announce("結果です。仕分けの傾向は" + st.name + "、返し方は" + rt.name + "です。");
+      }
+
+      function reset() {
+        if (!firstSortAnswers && sortAnswers.length === CARDS.length) {
+          firstSortAnswers = sortAnswers.slice();
+        }
+        sortAnswers = [];
+        replyAnswers = [];
+        cardIndex = 0;
+        sceneIndex = 0;
+        locked = false;
+        setProgress(null);
+        show("screen-intro");
+      }
+
+      $("start-btn").addEventListener("click", function () {
+        show("screen-sort");
+        renderCard();
+      });
+      document.querySelectorAll(".choice").forEach(function (btn) {
+        btn.addEventListener("click", function () { choose(btn.getAttribute("data-choice")); });
+      });
+      $("bridge-btn").addEventListener("click", function () {
+        show("screen-scene");
+        renderScene();
+      });
+      $("scene-next").addEventListener("click", function () {
+        sceneIndex++;
+        if (sceneIndex < SCENES.length) renderScene();
+        else renderResult();
+      });
+      $("again-btn").addEventListener("click", reset);
+    </script>
+  </body>
+</html>
